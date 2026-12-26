@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Code Collision base-class tests</title>
+	<title>Prompt Collision tests</title>
 	<style>
 		body { font: 16px/1.5 Arial, sans-serif; margin: 2rem auto; max-width: 900px; padding: 0 1rem; color: #252525; }
 		h1 { margin-bottom: 0.25rem; }
@@ -16,10 +16,11 @@
 	</style>
 </head>
 <body>
-	<h1>Code Collision tests</h1>
-	<p>Standalone browser tests for shared classes, current game types, and browser rendering. No build step, packages, or network access required.</p>
+	<h1>Prompt Collision tests</h1>
+	<p>Standalone tests for shared classes, games, prompt fidelity, strategy registration, file loading, and browser rendering. No build step, packages, or network access required.</p>
 	<p id="summary" aria-live="polite">Running tests…</p>
 	<ol id="results"></ol>
+	<script src="../js/CodeCollision.js"></script>
 	<script src="test-support.js"></script>
 	<script src="../js/Generics/GameObject.js"></script>
 	<script src="../js/Generics/Field.js"></script>
@@ -55,6 +56,7 @@
 	<script src="generic-edge-cases.js"></script>
 	<script src="game-classes.js"></script>
 	<script src="prompt-strategy.js"></script>
+	<script src="strategy-contracts.js"></script>
 	<script src="report.js"></script>
 </body>
 </html>

@@ -51,7 +51,13 @@ display label from the class name and rejects duplicate/incompatible strategies.
 - Exercise the real Player adapter to ensure observations and physical movement
   agree, including away orientation and clamping.
 - Run `tests/index.html` in a browser; add focused cases to an appropriate suite.
-  Test support doubles the registry/match UI, not the physics or game classes.
+  The suite uses the real game/strategy registry and FileReader-based loader.
+  Test support replaces match completion/logging and suppresses game-selection UI
+  during class registration, not the registry, physics, or game classes.
+  `tests/prompt-strategy.js` checks intent; `tests/strategy-contracts.js` checks
+  registration, adapter contracts, loading, and fresh-instance behavior.
+  Use `assertStrategyResult` to reject malformed outputs in tests. This is a test
+  assertion, not an engine input-validation guarantee.
 - Load the full strategy in the real game and compare against at least one
   baseline. Test suite passes do not establish competitive strength.
 - Explain where each user instruction lives in the implementation, what was

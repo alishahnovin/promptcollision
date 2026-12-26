@@ -96,6 +96,14 @@ Right now, the idea is anyone to host their own "events." That is:
 # Running the tests
 Open `tests/index.html` directly in a browser. The standalone test page covers shared classes, current game types, and browser rendering without a build step, external packages, or network access.
 
+The Prompt Collision suites also cover the example's role fidelity, mirrored
+scenarios, immutable observations, valid movement outputs, the real game/strategy
+registry, and asynchronous loading of an agent-generated file. The result summary
+waits for file-loading tests and reports uncaught script/resource errors.
+`tests/strategy-contracts.js` demonstrates checks agents can reuse for new plans.
+These checks validate generated outputs in tests; the engine does not itself
+reject every malformed strategy result. Passing tests does not establish a win rate.
+
 # Check out a demo
 [![code / collision demo](https://www.codecollision.dev/video.png)](https://www.youtube.com/watch?v=89jUgw39IP8)
 
