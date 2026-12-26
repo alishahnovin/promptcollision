@@ -1,3 +1,22 @@
+# Prompt Collision
+
+An AI-authoring variant of [Code Collision](https://github.com/alishahnovin/codecollision):
+prompt a coding agent with your team's play style, then run its strategy as ordinary
+JavaScript in the original game engine.
+
+**Start with [index.html](index.html)** for a copyable prompt and the user workflow.
+Agents should read [AGENTS.md](AGENTS.md) and [AI/README.md](AI/README.md).
+The [AI specs](AI/README.md) cover architecture, geometry, angles, power,
+per-game observations, known limitations, and validation. A tested
+[three-role Soccer example](strategies/Soccer/GuardAttackExplore.js) is included.
+
+All upstream code and Git history are retained. Runtime class names and
+`codecollision.html` remain compatible; no AI SDK, packages, or build step were
+added. The landing page and tests work offline; the inherited launcher still
+loads Ace and a font from CDNs. Preserve the upstream [LICENSE](LICENSE).
+
+## Original Code Collision documentation
+
 <p align="center"> <img src="https://www.codecollision.dev/git-head.png" alt="code / collision" /> </p>
 
 People enter the coding world in a differently than when I was growing up. The internet increased our reach and many first-steps are in building business, productivity, & lifestyle applications.

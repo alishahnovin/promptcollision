@@ -1,0 +1,53 @@
+# Start here: prompt a strategy
+
+Prompt Collision keeps Code Collision's game engine and lets you describe a
+team's behavior to a coding agent. The agent writes a local strategy file; no AI
+service is called by the game. Open [the user entry point](../index.html).
+
+## A prompt you can copy
+
+> Read AGENTS.md and AI/README.md, then the engine and game specifications linked
+> there. Build a Soccer strategy named GuardAttackExplore. Assign player "-1" to
+> guard our goal, player "0" to always attack the ball, and player "1" to alternate
+> between supporting the attacker and covering midfield based on the ball's
+> position. Preserve those roles when our team is mirrored. Produce a complete
+> loadable JavaScript class in strategies/Soccer/, explain the role mapping and
+> assumptions, and add deterministic tests for each role and both orientations.
+> Do not modify the engine to make the strategy work.
+
+Specify the game, role per player, priorities, risk tolerance, and what
+"explore" or "try different strategies" means. Exploration can mean deterministic
+state-based switching, reproducible randomness, or persistent learning; these
+are different requirements. The current engine recreates strategy instances
+on every call, so instance fields do not retain learning across moves.
+
+## Required reading order for agents
+
+1. [ENGINE.md](ENGINE.md): source map and execution lifecycle.
+2. [GEOMETRY.md](GEOMETRY.md): board coordinates, mirrored angles, power, physics.
+3. [GAMES.md](GAMES.md): the selected game's state contract and limitations.
+4. [AUTHORING.md](AUTHORING.md): translating intent, packaging, validation.
+5. Inspect the selected game's `init.js`, Game, Player, and Strategy sources.
+   Source is authoritative when adding new games or investigating discrepancies.
+
+## Try the included example
+
+[GuardAttackExplore.js](../strategies/Soccer/GuardAttackExplore.js) implements the
+sample prompt using three fixed roles and state-based switching. Open
+[codecollision.html](../codecollision.html), select **Soccer**, choose **Load**,
+and load that file. Load another compatible strategy, select competitors, and
+start the match. A full class belongs in a loadable `.js` file; the built-in
+editor expects the class body, because it adds the class and registration wrapper.
+
+Run [tests/index.html](../tests/index.html) to check the engine and example.
+The test suite and landing page work directly from local files without network
+access. The original game launcher still loads Ace and a font from CDNs; this
+variant preserves that inherited launcher behavior, not an offline editor promise.
+
+## Boundaries
+
+The current games have three players per team. A prompt requesting a different
+count requires a separately agreed engine/game change, not merely a strategy.
+Strategies return movement, not teleportation, possession, kicks, or commands to
+other players. All loaded JavaScript executes with the page's privileges: only
+load code you trust.

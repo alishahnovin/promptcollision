@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Prompt Collision - prompt your team</title>
+	<style>
+		body { font: 18px/1.6 system-ui, sans-serif; color: #24303e; max-width: 850px; margin: 3rem auto; padding: 0 1rem; }
+		h1, h2 { line-height: 1.2; }
+		a { color: #185ea2; }
+		textarea { box-sizing: border-box; width: 100%; min-height: 230px; padding: 1rem; font: inherit; }
+		nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+		.note { border-left: 4px solid #185ea2; padding-left: 1rem; }
+	</style>
+</head>
+<body>
+	<h1>Prompt Collision</h1>
+	<p>Describe your team's strategy. Let a coding agent build it. Compete locally.</p>
+	<p>A vanilla JavaScript/HTML variant of <a href="https://github.com/alishahnovin/codecollision">Code Collision</a>.
+		The game runs generated JavaScript, not an AI service.</p>
+	<nav aria-label="Getting started">
+		<a href="AI/README.md">AI guide</a>
+		<a href="codecollision.html">Open game</a>
+		<a href="tests/index.html">Run tests</a>
+	</nav>
+	<h2>1. Describe your play style</h2>
+	<p>Open this repository in your coding agent. Copy or adapt this prompt.
+		Choose the game, player roles, and priorities; the current games use three players per team.</p>
+	<label for="prompt">Starter prompt (select and copy)</label>
+	<textarea id="prompt" spellcheck="false">Read AGENTS.md and AI/README.md and the linked engine, geometry, game, and authoring specs. Build a Soccer strategy named GuardAttackExplore. Player "-1" guards our goal; player "0" always attacks the ball; player "1" supports the attacker when the ball is past midfield, otherwise covers midfield. Preserve those roles for either team orientation. Create a complete loadable class in strategies/Soccer/, test each role and both orientations, and explain assumptions. Do not change the engine or add dependencies.</textarea>
+	<h2>2. Inspect and test the generated strategy</h2>
+	<p>Ask the agent to explain the ID-to-role mapping and run the browser tests.
+		Only load JavaScript you trust. See the
+		<a href="strategies/Soccer/GuardAttackExplore.js">included Soccer example</a>.</p>
+	<h2>3. Play</h2>
+	<p>Open the game, select the matching game type, use <strong>Load</strong> to
+		import the full strategy file, load a competitor, then select strategies and start.
+		The editor instead expects a class body, not the full class.</p>
+	<p class="note">This page and the test suite need no network, packages, or server.
+		The inherited game launcher still uses CDN-hosted Ace and a font.
+		AI authoring happens in your own agent, outside the running game.</p>
+</body>
+</html>
