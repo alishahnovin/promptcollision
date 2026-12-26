@@ -34,7 +34,9 @@ const angle = Math.atan2(position.y - target.y, target.x - position.x) * 180 / M
 
 For the home team, the adapter uses physical angle `-angle`; for away it uses
 `180 + angle`. Never feed radians into `execute`'s returned angle. At a coincident
-target, return zero power instead of arbitrarily moving.
+target there is no unique direction. Returning zero power avoids arbitrary
+movement only if consistent with the user's instructions; clarify a conflicting
+requirement rather than silently changing the requested behavior.
 
 ## Power contract
 

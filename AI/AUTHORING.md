@@ -7,13 +7,15 @@
    Soccer, Soccer Chess, Soccer SML, Capture the Flag, Floor is Lava, or Sumo.
    Confirm the requested player count is supported.
 2. Translate prose into an explicit ID-to-role table, priorities, and measurable
-   scenarios. "Guard" should name a region and interception rule; "attack" should
-   name a target; "explore" should define its switching conditions.
-3. Resolve conflicts (always attack vs retreat on danger) and clarify consequential
-   ambiguities. Do not silently substitute a stronger but different play style.
-4. Ask the user to resolve consequential ambiguities; never invent a strategy,
-   tactics, roles, or priorities. No teammate
-   commands, persistent instance memory, ball ownership or opponent velocity is
+   scenarios. Resolve phrases such as "one player" versus player ID `"1"`, "near"
+   a target, or "hover" where they affect behavior. Identify targets, distances,
+   tolerances, power, switching conditions, and conflict priorities as applicable.
+3. Group consequential questions into one focused clarification. You may offer
+   concrete options or proposed defaults, explaining their units and effects,
+   but use them only after the user approves them. Never invent tactics, roles,
+   or priorities or substitute a stronger but different play style.
+4. Explain relevant engine limits before promising behavior. Teammate commands,
+   persistent instance memory, ball ownership, and opponent velocity are not
    available in the existing observation contract.
 
 ## Packaging
@@ -51,6 +53,9 @@ display label from the class name and rejects duplicate/incompatible strategies.
 
 - Use deterministic synthetic states for each role, danger case, switching
   condition, zero-distance target, both sides and nonnumeric-string IDs.
+- For every distance or tolerance threshold, specify whether equality is included
+  and test just below, exactly at, and just above it. Check switch priority when
+  conditions overlap, and exercise both orientations through the real adapters.
 - Assert chosen target/angle/power, not only "returned an object".
 - Exercise the real Player adapter to ensure observations and physical movement
   agree, including away orientation and clamping.
@@ -67,7 +72,15 @@ display label from the class name and rejects duplicate/incompatible strategies.
   fix discrepancies in the strategy or tests and rerun. Test suite passes do not
   establish competitive strength.
 - Explain where each user instruction lives in the implementation, what was
-  tested, and remaining limits. Do not invent win rates or claim guaranteed wins.
+  tested, and remaining limits. Distinguish behaviors observed in the match logs
+  from branches checked only by tests; an unobserved branch is not a live-match
+  validation. A random-opponent match is a demonstration, not evidence of
+  competitive strength. Do not invent win rates or claim guaranteed wins.
+
+For hovering or holding position, zero power stops applying a new impulse; it
+does not immediately cancel existing velocity. Inertia, drag, and collisions can
+carry the player outside the requested tolerance. Explain this to the user rather
+than promising a fixed position, and do not invent corrective tactics.
 
 ## Scope discipline
 
@@ -102,7 +115,12 @@ Open the browser developer console before or immediately after launch. Each
 strategy, observation and result, `error` with a message/stack, or `finished`
 with winner and scores. The runner stops on an invalid result or strategy/engine
 error. Review decisions for prompt fidelity as well as errors; revise only the
-requested strategy and its tests, then repeat. Some games have no implemented
+requested strategy and its tests, then repeat. Check the logged player ID, team,
+observation, and output against each role and switching condition. Capture
+startup decisions as well as later ones where the browser tools permit it.
+The test suite deliberately exercises failure cases that can emit console errors;
+use its individual results to distinguish expected fixture errors from unexpected
+runner or strategy errors. Some games have no implemented
 timeout, so a match may run indefinitely; closing the page stops its timer.
 On successful validation, leave the direct-file match open for the user. If the
 environment cannot open local files or expose browser-console output, report that
