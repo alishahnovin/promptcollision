@@ -4,6 +4,10 @@ Prompt Collision keeps Code Collision's game engine and lets you describe a
 team's behavior to a coding agent. The agent writes a local strategy file; no AI
 service is called by the game. Open [the user entry point](../index.html).
 
+If you do not already have the complete repository locally, clone it with
+`git clone https://github.com/alishahnovin/promptcollision.git` and work in the
+new checkout. Do not overwrite an existing directory.
+
 ## A prompt you can copy
 
 > Read AGENTS.md and AI/README.md, then the engine and game specifications linked
@@ -33,16 +37,18 @@ on every call, so instance fields do not retain learning across moves.
 ## Try the included example
 
 [GuardAttackExplore.js](../strategies/Soccer/GuardAttackExplore.js) implements the
-sample prompt using three fixed roles and state-based switching. Open
-[codecollision.html](../codecollision.html), select **Soccer**, choose **Load**,
-and load that file. Load another compatible strategy, select competitors, and
-start the match. A full class belongs in a loadable `.js` file; the built-in
-editor expects the class body, because it adds the class and registration wrapper.
+sample prompt using three fixed roles and state-based switching. Open the
+[direct-file example](../agent-run.html?game=Soccer&strategy=strategies/Soccer/GuardAttackExplore.js)
+in a browser. It immediately plays against the Soccer random baseline without
+the game-selection UI or a server. Open the browser console to inspect decisions.
+See [AUTHORING.md](AUTHORING.md#direct-file-launch-and-console-validation)
+for all game IDs, URL parameters, and the required validation process.
 
-Run [tests/index.html](../tests/index.html) to check the engine and example.
-The test suite and landing page work directly from local files without network
-access. The original game launcher still loads Ace and a font from CDNs; this
-variant preserves that inherited launcher behavior, not an offline editor promise.
+Run [tests/index.html](../tests/index.html) directly from a local file to check
+the engine, random baselines, direct runner and example. Both the runner and
+the tests are offline and dependency-free. The original
+[interactive launcher](../codecollision.html) still loads Ace and a font from
+CDNs; its editor expects a class body, not the complete `.js` class.
 
 ## Boundaries
 
