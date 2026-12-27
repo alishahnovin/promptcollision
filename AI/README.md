@@ -3,6 +3,10 @@
 Prompt Collision keeps Code Collision's game engine and lets you describe a
 team's behavior to a coding agent. The agent writes a local strategy file; no AI
 service is called by the game. Open [the user entry point](../index.html).
+Choose a game, describe your strategy, then copy the prepared prompt into your
+coding agent. To try a bundled or previously authored strategy instead, select
+it in the entry page's match section. A custom file must be saved directly in
+`strategies/<game ID>/` with the filename shown on the page.
 
 If you do not already have the complete repository locally, clone it with
 `git clone https://github.com/alishahnovin/promptcollision.git` and work in the
@@ -14,10 +18,11 @@ new checkout. Do not overwrite an existing directory.
 > there. Build a Soccer strategy named GuardAttackExplore. Assign player "-1" to
 > guard our goal, player "0" to always attack the ball, and player "1" to alternate
 > between supporting the attacker and covering midfield based on the ball's
-> position. Preserve those roles when our team is mirrored. Produce a complete
-> loadable JavaScript class in strategies/Soccer/, explain the role mapping and
-> assumptions, and add deterministic tests for each role and both orientations.
-> Do not modify the engine to make the strategy work.
+> position. Preserve those roles when our team is mirrored.
+
+The agent instructions already include the default testing and launch workflow;
+you can discuss changes to it with your agent. Agents must not change core
+libraries or invent tactics you have not provided.
 
 Specify the game, role per player, priorities, risk tolerance, and what
 "explore" or "try different strategies" means. Exploration can mean deterministic
@@ -42,7 +47,7 @@ sample prompt using three fixed roles and state-based switching. Open the
 in a browser. It immediately plays against the Soccer random baseline without
 the game-selection UI or a server. Open the browser console to inspect decisions.
 See [AUTHORING.md](AUTHORING.md#direct-file-launch-and-console-validation)
-for all game IDs, URL parameters, and the required validation process.
+for all game IDs, URL parameters, and the default validation process.
 
 Run [tests/index.html](../tests/index.html) directly from a local file to check
 the engine, random baselines, direct runner and example. Both the runner and

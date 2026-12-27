@@ -1,5 +1,10 @@
 # Turning a user's prompt into a tested strategy
 
+The workflow below is the default, not text the user must include in a prompt.
+The user may request a different testing, opponent, or launch workflow. The
+non-negotiable boundaries in [AGENTS.md](../AGENTS.md) still apply; report
+which validation or launch steps were changed, skipped, or unavailable.
+
 ## Before coding
 
 1. Obtain the full repository and read the core and selected game's source and
@@ -10,10 +15,9 @@
    scenarios. Resolve phrases such as "one player" versus player ID `"1"`, "near"
    a target, or "hover" where they affect behavior. Identify targets, distances,
    tolerances, power, switching conditions, and conflict priorities as applicable.
-3. Group consequential questions into one focused clarification. You may offer
-   concrete options or proposed defaults, explaining their units and effects,
-   but use them only after the user approves them. Never invent tactics, roles,
-   or priorities or substitute a stronger but different play style.
+3. Group consequential questions into one focused clarification. Ask the user
+   to provide missing tactics, roles, priorities, and thresholds; do not invent
+   them or substitute a stronger but different play style.
 4. Explain relevant engine limits before promising behavior. Teammate commands,
    persistent instance memory, ball ownership, and opponent velocity are not
    available in the existing observation contract.
@@ -84,10 +88,11 @@ than promising a fixed position, and do not invent corrective tactics.
 
 ## Scope discipline
 
-Change only the requested strategy and its focused tests, including any needed
-test-harness registration. Never change core or game engine code, the runner, or
-other strategies to compensate for a strategy bug. If a request needs engine work,
-explain the limitation and stop rather than implementing a different strategy.
+By default, change only the requested strategy and its focused tests, including
+any needed test-harness registration. Never change core libraries or core or game
+engine code, even if requested, or change the runner or other strategies to
+compensate for a strategy bug. If a request needs engine work, explain the
+limitation and stop rather than implementing a different strategy.
 Preserve upstream attribution, plain scripts, and dependency-free tests.
 
 ## Direct-file launch and console validation
@@ -122,9 +127,10 @@ The test suite deliberately exercises failure cases that can emit console errors
 use its individual results to distinguish expected fixture errors from unexpected
 runner or strategy errors. Some games have no implemented
 timeout, so a match may run indefinitely; closing the page stops its timer.
-On successful validation, leave the direct-file match open for the user. If the
+By default, leave the direct-file match open for the user after validation. If the
 environment cannot open local files or expose browser-console output, report that
-limitation explicitly instead of substituting a server or claiming validation.
+limitation explicitly rather than claiming validation. Do not start a server
+unless the user requests it.
 Only run trusted JavaScript: the runner is not a security sandbox.
 
 The browser suite tests the launcher, registration, all random baselines, both

@@ -3,46 +3,135 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Prompt Collision - prompt your team</title>
+	<title>prompt / collision: get started</title>
+	<link rel="icon" type="image/png" href="assets/favicon.png">
 	<style>
-		body { font: 18px/1.6 system-ui, sans-serif; color: #24303e; max-width: 850px; margin: 3rem auto; padding: 0 1rem; }
-		h1, h2 { line-height: 1.2; }
-		a { color: #185ea2; }
-		textarea { box-sizing: border-box; width: 100%; min-height: 230px; padding: 1rem; font: inherit; }
-		nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-		.note { border-left: 4px solid #185ea2; padding-left: 1rem; }
+		* { box-sizing: border-box; }
+		body { margin: 0; background: #fafafa; color: #50514f; font: 16px/1.5 "Didact Gothic", system-ui, sans-serif; }
+		a { color: #247ba0; }
+		a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid #247ba0; outline-offset: 3px; }
+		.page { max-width: 1040px; margin: 0 auto; padding: 28px 20px 48px; }
+		.site-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 42px; }
+		.brand { margin: 0; font-size: clamp(25px, 4vw, 36px); font-weight: normal; letter-spacing: 0.06em; line-height: 1.15; white-space: nowrap; }
+		.brand-prompt { color: #f25f5c; }
+		.brand-slash { color: #e4b900; }
+		.brand-collision { color: #247ba0; }
+		.site-nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px; }
+		.site-nav a { text-decoration: none; }
+		.site-nav a:hover { text-decoration: underline; }
+		.intro { text-align: center; max-width: 670px; margin: 0 auto 30px; }
+		.eyebrow { color: #247ba0; font-size: 13px; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; }
+		.intro h2 { margin: 8px 0; font-size: clamp(30px, 5vw, 42px); font-weight: normal; line-height: 1.2; }
+		.intro p { margin: 0; color: #666; }
+		.card { background: #fff; border: 2px solid #e4e6e5; border-radius: 18px; padding: 26px; }
+		.card + .card { margin-top: 20px; }
+		.step { display: flex; gap: 14px; align-items: flex-start; }
+		.number { display: grid; flex: 0 0 32px; height: 32px; place-items: center; border-radius: 10px; background: #e7f4f2; color: #267c70; font-weight: bold; }
+		.step h3, .card h3 { margin: 0; font-size: 22px; font-weight: normal; }
+		.step p { margin: 3px 0 0; color: #666; }
+		.step-content { margin: 18px 0 0 46px; }
+		label { display: block; margin: 0 0 7px; color: #50514f; font-weight: bold; }
+		select, textarea, input { display: block; width: 100%; padding: 12px 14px; border: 2px solid #c9cecd; border-radius: 10px; background: #fff; color: #50514f; font: inherit; }
+		select { cursor: pointer; }
+		select:disabled { cursor: not-allowed; background: #f4f4f4; }
+		textarea { resize: vertical; min-height: 120px; }
+		textarea[readonly] { min-height: 225px; background: #f7fafb; }
+		.field-note { margin: 8px 0 0; color: #666; font-size: 14px; }
+		.game-detail { margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid #70c1b3; background: #f4faf9; }
+		.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+		.columns .card { margin: 0; }
+		.columns + .card { margin-top: 20px; }
+		.columns .step-content { margin-left: 0; }
+		.button { display: inline-block; margin-top: 14px; padding: 10px 18px; border: 2px solid #247ba0; border-radius: 10px; background: #fff; color: #247ba0; font: inherit; text-decoration: none; cursor: pointer; }
+		.button:hover { background: #f1f8fa; }
+		.button:disabled { border-color: #c9cecd; color: #777; background: #f8f8f8; cursor: not-allowed; }
+		.copy-status { min-height: 1.5em; margin: 8px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+		.run-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+		.run-grid .button { margin-top: 0; }
+		.footer-note { margin: 24px 4px 0; color: #666; font-size: 14px; text-align: center; }
+		[hidden] { display: none !important; }
+		@media (max-width: 700px) {
+			.page { padding: 20px 14px 32px; }
+			.site-header { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+			.columns, .run-grid { grid-template-columns: 1fr; }
+			.card { padding: 20px; }
+			.step-content { margin-left: 0; }
+		}
 	</style>
 </head>
 <body>
-	<h1>Prompt Collision</h1>
-	<p>Describe your team's strategy. Let a coding agent build it. Compete locally.</p>
-	<p>A vanilla JavaScript/HTML variant of <a href="https://github.com/alishahnovin/codecollision">Code Collision</a>.
-		The game runs generated JavaScript, not an AI service.</p>
-	<nav aria-label="Getting started">
-		<a href="AI/README.md">AI guide</a>
-		<a href="agent-run.html?game=Soccer&amp;strategy=strategies/Soccer/GuardAttackExplore.js">Run example offline</a>
-		<a href="codecollision.html">Open game</a>
-		<a href="tests/index.html">Run tests</a>
-	</nav>
-	<h2>1. Describe your play style</h2>
-	<p>Open this repository in your coding agent. Copy or adapt this prompt.
-		Choose the game, player roles, and priorities; the current games use three players per team.</p>
-	<label for="prompt">Starter prompt (select and copy)</label>
-	<textarea id="prompt" spellcheck="false">Obtain the complete Prompt Collision repository if needed. Read AGENTS.md and AI/README.md and the linked engine, geometry, game, and authoring specs. Build a Soccer strategy named GuardAttackExplore. Player "-1" guards our goal; player "0" always attacks the ball; player "1" supports the attacker when the ball is past midfield, otherwise covers midfield. Preserve those roles for either team orientation. Ask me about any consequential ambiguity rather than inventing tactics. Create a complete loadable class in strategies/Soccer/ and focused tests, run the tests and direct-file match against the random baseline on both sides, review the browser console, fix any discrepancies, and leave the local match open. Do not change engine code or add dependencies.</textarea>
-	<h2>2. Inspect and test the generated strategy</h2>
-	<p>Ask the agent to explain the ID-to-role mapping and run the browser tests.
-		Only load JavaScript you trust. See the
-		<a href="strategies/Soccer/GuardAttackExplore.js">included Soccer example</a>.</p>
-	<h2>3. Play</h2>
-	<p>Ask the agent to open the <a href="agent-run.html?game=Soccer&amp;strategy=strategies/Soccer/GuardAttackExplore.js">direct-file example</a>
-		or your strategy's equivalent URL, then review the browser console. It plays
-		against the game's random baseline without a server or navigation. See the
-		<a href="AI/AUTHORING.md#direct-file-launch-and-console-validation">launch guide</a>.
-		Alternatively, open the interactive game, select the matching game type, use <strong>Load</strong> to
-		import the full strategy file, load a competitor, then select strategies and start.
-		The editor instead expects a class body, not the full class.</p>
-	<p class="note">This page, the direct-file runner, and the test suite need no network, packages, or server.
-		The inherited game launcher still uses CDN-hosted Ace and a font.
-		AI authoring happens in your own agent, outside the running game.</p>
+	<div class="page">
+		<header class="site-header">
+			<h1 class="brand"><span class="brand-prompt">prompt</span> <span class="brand-slash">/</span> <span class="brand-collision">collision</span></h1>
+			<nav class="site-nav" aria-label="Getting started">
+				<a href="AI/README.md">ai guide</a>
+				<a href="tests/index.html">tests</a>
+				<a href="codecollision.html">classic game</a>
+			</nav>
+		</header>
+		<main>
+			<div class="intro">
+				<span class="eyebrow">your ideas, in play</span>
+				<h2>Pick a game. Prompt a team.</h2>
+				<p>Describe how you want to play. A coding agent builds your strategy, then your team competes locally.</p>
+			</div>
+			<section class="card" aria-labelledby="game-heading">
+				<div class="step"><span class="number" aria-hidden="true">1</span><div><h3 id="game-heading">choose your game</h3><p>Each game has three players per team.</p></div></div>
+				<div class="step-content">
+					<label for="game-choice">Game</label>
+					<select id="game-choice">
+						<option value="">select a game</option>
+						<option value="Soccer" data-players="-1, 0, 1" data-description="Score goals by moving the ball into the other team's net.">Soccer</option>
+						<option value="SoccerChess" data-players="-1, 0, 1" data-description="Soccer with alternating team turns.">Soccer Chess</option>
+						<option value="SoccerSML" data-players="-1, 0, 1" data-description="Soccer with small, medium, or large players.">Soccer SML</option>
+						<option value="CaptureTheFlag" data-players="-1, 0, 1" data-description="Push the other team's flag into your team's region.">Capture the Flag</option>
+						<option value="FloorIsLava" data-players="1, 2, 3" data-description="Stay in the ring and avoid the growing field of holes.">Floor is Lava</option>
+						<option value="Sumo" data-players="1, 2, 3" data-description="Stay in the ring while the other team is eliminated.">Sumo</option>
+					</select>
+					<p id="game-detail" class="game-detail" hidden></p>
+				</div>
+			</section>
+			<div class="columns">
+				<section class="card" aria-labelledby="strategy-heading">
+					<div class="step"><span class="number" aria-hidden="true">2</span><div><h3 id="strategy-heading">describe your strategy</h3><p>You decide how your players behave.</p></div></div>
+					<div class="step-content">
+						<label for="strategy-description">Your instructions</label>
+						<textarea id="strategy-description" placeholder="Describe player roles, priorities, and when they should change tactics."></textarea>
+						<p class="field-note">Be as specific as you like. Your agent should ask before filling in important gaps.</p>
+					</div>
+				</section>
+				<section class="card" aria-labelledby="prompt-heading">
+					<div class="step"><span class="number" aria-hidden="true">3</span><div><h3 id="prompt-heading">give this to your agent</h3><p>Copy the prompt into your coding agent.</p></div></div>
+					<div class="step-content">
+						<label for="prompt">Your agent prompt</label>
+						<textarea id="prompt" readonly placeholder="Choose a game and describe your strategy to prepare your prompt."></textarea>
+						<button id="copy-prompt" class="button" type="button" disabled>copy prompt</button>
+						<p class="field-note">The agent instructions cover testing and launch by default. You can discuss changes with your agent.</p>
+						<p id="copy-status" class="copy-status" role="status"></p>
+					</div>
+				</section>
+			</div>
+			<section class="card" aria-labelledby="run-heading">
+				<h3 id="run-heading">already have a strategy?</h3>
+				<p class="field-note">Choose a game above, then try a bundled strategy or one your agent saved in this repository. The match runs locally against a random opponent.</p>
+				<div class="run-grid">
+					<div>
+						<label for="strategy-choice">Strategy</label>
+						<select id="strategy-choice" disabled><option value="">select a game first</option></select>
+					</div>
+					<div id="filename-container" hidden>
+						<label for="strategy-filename">Strategy filename</label>
+						<input id="strategy-filename" type="text" placeholder="MyStrategy.js" autocomplete="off">
+						<p id="filename-hint" class="field-note"></p>
+					</div>
+				</div>
+				<p id="run-hint" class="field-note">Select a game and strategy to open a match.</p>
+				<a id="run-strategy" class="button" hidden>open match</a>
+			</section>
+			<p class="footer-note">The game runs your strategy as JavaScript, not an AI service. Only run code you trust. No server or packages required for the local match.</p>
+		</main>
+	</div>
+	<script src="js/starter.js"></script>
+	<script>PromptCollisionStarter.initialize(document, navigator.clipboard);</script>
 </body>
 </html>

@@ -4,7 +4,8 @@ An AI-authoring variant of [Code Collision](https://github.com/alishahnovin/code
 prompt a coding agent with your team's play style, then run its strategy as ordinary
 JavaScript in the original game engine.
 
-**Start with [index.html](index.html)** for a copyable prompt and the user workflow.
+**Start with [index.html](index.html)** to select a game, describe a strategy,
+copy a prompt for your agent, or launch a local match with an existing strategy.
 Agents should read [AGENTS.md](AGENTS.md) and [AI/README.md](AI/README.md).
 The [AI specs](AI/README.md) cover architecture, geometry, angles, power,
 per-game observations, known limitations, and validation. A tested
