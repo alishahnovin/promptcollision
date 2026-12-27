@@ -161,3 +161,31 @@ both teams. If the parameters were lost, reopen the complete URL or use the
 runner's recovery form; do not leave the user with an error page. If the runner
 reports a missing file or strategy error, follow its recovery guidance and rerun
 the tests before trying again. Report limitations if browser access is unavailable.
+
+## Optional project evaluation
+
+For every run, including failures, prepare an evaluation the user may choose to
+give a Prompt Collision coding agent. The direct-file runner's **help improve
+Prompt Collision** panel prepares a local prompt from its event log; refresh it
+for a current snapshot. It retains the latest 500 events and marks omissions;
+startup, error, and finish details are also summarized. It does not collect
+general browser-console messages, test results, or the agent's own observations.
+The in-memory log is lost when the page is reloaded or closed; copy the report
+first if the user wants to keep it.
+
+Supplement the handoff with relevant test failures, commands, actual launch
+behavior, console excerpts, reproduction steps, and validation status when
+available. Distinguish observed failures from hypotheses and note unavailable
+evidence. Review and remove sensitive information before copying or sharing:
+strategy observations and stack traces can reveal data or local paths. Nothing
+is sent automatically, and the user decides whether to share or save the report.
+The prompt is editable for redaction and additional evidence; refreshing or
+reopening the panel replaces edits with a new snapshot.
+
+Organize recommendations under core engine bug fixes, game engine bug fixes,
+and future agent-instruction improvements. Only suggest fixes supported by
+evidence and intended to preserve existing functionality; state "no supported
+recommendation" for a category without evidence. Guidance improvements must not
+prescribe in-game strategies. An evaluation is not permission to change core
+libraries, engines, other strategies, or the runner while authoring a strategy.
+Do not create a repository report file unless the user asks for one.

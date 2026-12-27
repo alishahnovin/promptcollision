@@ -2,6 +2,18 @@
 	"use strict";
 
 	var status = document.getElementById("status");
+	if (typeof PromptCollisionEvaluation === "undefined")
+	{
+		var missingEvaluation = "Could not load the evaluation component. Restore the complete repository and reload this page.";
+		status.className = "error";
+		status.textContent = "Run failed: " + missingEvaluation;
+		console.error("[Prompt Collision] " + missingEvaluation);
+		if (window.parent !== window)
+		{
+			window.parent.postMessage({ source: "prompt-collision-agent-run", type: "error", message: missingEvaluation }, "*");
+		}
+		return;
+	}
 	var gameContainer = document.getElementById("game");
 	var recovery = document.getElementById("recovery");
 	var recoveryGame = document.getElementById("recovery-game");
@@ -21,6 +33,42 @@
 	var failed = false;
 	var finished = false;
 	var decisions = { home: 0, away: 0 };
+	var initialParams = new URLSearchParams(location.search);
+	var evaluation = PromptCollisionEvaluation.create({
+		game: initialParams.get("game"),
+		strategy: initialParams.get("strategy"),
+		side: initialParams.has("side") ? initialParams.get("side") : "home"
+	});
+	var evaluationPanel = document.getElementById("evaluation");
+	var evaluationPrompt = document.getElementById("evaluation-prompt");
+	var evaluationCopyStatus = document.getElementById("evaluation-copy-status");
+
+	function refreshEvaluation()
+	{
+		evaluationPrompt.value = evaluation.render(status.textContent);
+		evaluationCopyStatus.textContent = "";
+	}
+
+	evaluationPanel.addEventListener("toggle", function() {
+		if (evaluationPanel.open) { refreshEvaluation(); }
+	});
+	document.getElementById("evaluation-refresh").addEventListener("click", refreshEvaluation);
+	document.getElementById("evaluation-copy").addEventListener("click", async function() {
+		var text = evaluationPrompt.value;
+		try
+		{
+			if (!navigator.clipboard || !navigator.clipboard.writeText) { throw new Error("Clipboard access is unavailable"); }
+			await navigator.clipboard.writeText(text);
+			evaluationCopyStatus.textContent = "Copied. Review the prompt before sharing it with an agent.";
+		}
+		catch (error)
+		{
+			evaluationPrompt.focus();
+			evaluationPrompt.select();
+			evaluationCopyStatus.textContent = "Could not copy: " + (error && error.message ? error.message : String(error)) +
+				". The prompt is selected; copy it manually.";
+		}
+	});
 
 	function addOption(select, value, label)
 	{
@@ -103,6 +151,7 @@
 	function emit(type, data)
 	{
 		var event = Object.assign({ type: type }, data || {});
+		evaluation.record(event);
 		console[type === "error" ? "error" : "log"]("[Prompt Collision] " + JSON.stringify(event));
 		if (window.parent !== window)
 		{

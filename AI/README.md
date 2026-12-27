@@ -56,6 +56,11 @@ fail, share the listed details with your agent and rerun after fixing them. If
 the match opens without its parameters or a strategy cannot load, use the
 runner's recovery form and follow its next steps. A completed match shows its
 result and a factual review prompt; it does not automatically evaluate tactics.
+Each run also collects a bounded local runner log for an optional project
+evaluation prompt. Open **help improve Prompt Collision** to review and copy it;
+it asks an agent about evidence-backed engine bugs and future guidance, not
+in-game tactics. No data is sent automatically. Review the log for sensitive
+details and add relevant test or agent observations yourself before sharing.
 The original
 [interactive launcher](../codecollision.html) still loads Ace and a font from
 CDNs; its editor expects a class body, not the complete `.js` class.

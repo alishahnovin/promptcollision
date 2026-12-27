@@ -7,6 +7,51 @@ var randomBaselines = [
 	{ game: "Sumo", label: "Sumo", type: RandomSumo }
 ];
 
+test("Evaluation retains bounded immutable logs and preserves lifecycle evidence", function() {
+	var evaluation = PromptCollisionEvaluation.create({ game: "Soccer", side: "home" });
+	evaluation.record({ type: "started", strategy: "Sample" });
+	var state = { id: "0", position: { x: 10 } };
+	evaluation.record({ type: "decision", state: state, result: { angle: 90, power: 50 } });
+	state.position.x = 99;
+	var before = evaluation.render("Running");
+	assert(before.indexOf('"x":10') !== -1 && before.indexOf('"x":99') === -1);
+	for (var i = 0; i < 503; i++) { evaluation.record({ type: "decision", sequence: i }); }
+	evaluation.record({ type: "error", message: "Example failure", stack: "stack details" });
+	var output = evaluation.render("Failed");
+	assert(output.indexOf("showing 500 of 506 events; 6 older events omitted") !== -1);
+	assert(output.indexOf('"started":{"type":"started","strategy":"Sample"}') !== -1);
+	assert(output.indexOf('"stack":"stack details"') !== -1);
+	assert(output.indexOf("core engine bug fixes") !== -1);
+	assert(output.indexOf("game engine bug fixes") !== -1);
+	assert(output.indexOf("future agent instructions") !== -1);
+	assert(output.indexOf("do not recommend in-game tactics") !== -1);
+	assert(output.indexOf("- Core engine: no bug confirmed") !== -1);
+	assert(output.indexOf("- Game engine: no bug confirmed") !== -1);
+	assert(output.indexOf("- Future agent guidance:") !== -1);
+});
+
+test("Runner explains how to recover when the evaluation component is missing", function() {
+	return new Promise(function(resolve, reject) {
+		var frame = document.createElement("iframe");
+		var timer = setTimeout(function() { frame.remove(); reject(new Error("Missing evaluation fixture timed out")); }, 10000);
+		frame.hidden = true;
+		frame.onload = function() {
+			try
+			{
+				var status = frame.contentDocument.getElementById("status");
+				assert(status.className === "error");
+				assert(status.textContent.indexOf("Restore the complete repository") !== -1);
+				clearTimeout(timer);
+				frame.remove();
+				resolve();
+			}
+			catch (error) { clearTimeout(timer); frame.remove(); reject(error); }
+		};
+		frame.src = "fixtures/no-evaluation.html";
+		document.body.appendChild(frame);
+	});
+});
+
 randomBaselines.forEach(function(baseline) {
 	test(baseline.label + " random baseline registers and samples angle and power independently", function() {
 		withRegistry(baseline.label, function() {
@@ -107,6 +152,13 @@ randomBaselines.forEach(function(baseline) {
 		assert(doc.getElementById("summary-home").textContent.indexOf("score 1") !== -1);
 		assert(doc.getElementById("summary-away").textContent.indexOf("score 0") !== -1);
 		assert(doc.getElementById("summary-assessment").textContent.indexOf("Your strategy (" + side + ")") !== -1);
+		doc.getElementById("evaluation-refresh").click();
+		var evaluation = doc.getElementById("evaluation-prompt").value;
+		assert(evaluation.indexOf('"game":"Soccer"') !== -1);
+		assert(evaluation.indexOf('"side":"' + side + '"') !== -1);
+		assert(evaluation.indexOf('"type":"decision"') !== -1);
+		assert(evaluation.indexOf('"type":"finished"') !== -1);
+		assert(evaluation.indexOf("Visible status: Soccer match finished.") !== -1);
 		return true;
 	});
 	});
@@ -193,6 +245,11 @@ test("Runner recovers a missing-query launch through the game and strategy form"
 				assertEqual(doc.getElementById("recovery-strategy").value, "custom");
 				assertEqual(doc.getElementById("recovery-file").value, "Missing.js");
 				assert(doc.getElementById("recovery-help").textContent.indexOf("exists") !== -1);
+				doc.getElementById("evaluation-refresh").click();
+				var evaluation = doc.getElementById("evaluation-prompt").value;
+				assert(evaluation.indexOf("Could not load strategy") !== -1);
+				assert(evaluation.indexOf('"type":"error"') !== -1);
+				assert(evaluation.indexOf("browser console messages, test results") !== -1);
 			}
 			return true;
 		});

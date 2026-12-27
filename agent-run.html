@@ -38,6 +38,10 @@
 		.scoreboard { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
 		.scoreboard p { flex: 1 1 200px; margin: 0; padding: 12px; background: white; border-radius: 8px; overflow-wrap: anywhere; }
 		.summary-note { color: #666; font-size: 14px; }
+		.evaluation { margin-top: 20px; padding: 14px 18px; border: 1px solid #dce8e7; border-radius: 12px; background: #f7fbfa; }
+		.evaluation summary { color: #247ba0; cursor: pointer; font-size: 18px; }
+		.evaluation p { margin: 8px 0; }
+		.evaluation textarea { display: block; width: 100%; min-height: 220px; padding: 10px; border: 1px solid #aeb9b7; border-radius: 8px; font: 13px/1.5 monospace; resize: vertical; }
 		.hint { margin: 18px 4px 0; color: #666; font-size: 14px; text-align: center; }
 		@media (max-width: 600px) {
 			.page { padding: 20px 14px 28px; }
@@ -90,6 +94,16 @@
 					<a class="button" href="index.html">choose another match</a>
 				</section>
 				<div id="game"></div>
+				<details id="evaluation" class="evaluation">
+					<summary>Optional: help improve Prompt Collision</summary>
+					<p>A local evaluation prompt is prepared from this run. It asks an agent to assess engine bugs and guidance, not suggest tactics. Nothing is sent automatically. You can edit or redact the prompt; refreshing or reopening replaces your edits.</p>
+					<p>Review before sharing: the log contains strategy decisions, observations, and possibly local file paths. Only the latest 500 runner events are retained; other console and test logs are not included. The log is lost when you reload or leave this page.</p>
+					<label for="evaluation-prompt">Evaluation prompt and captured logs</label>
+					<textarea id="evaluation-prompt"></textarea>
+					<button id="evaluation-refresh" class="button" type="button">refresh snapshot</button>
+					<button id="evaluation-copy" class="button" type="button">copy prompt</button>
+					<p id="evaluation-copy-status" role="status"></p>
+				</details>
 			</section>
 			<p class="hint">Open your browser console to inspect decisions, errors, and match results.</p>
 		</main>
@@ -125,6 +139,7 @@
 	<script src="js/Sumo/SumoStrategy.js"></script>
 	<script src="js/Sumo/SumoPlayer.js"></script>
 	<script src="js/Sumo/SumoGame.js"></script>
+	<script src="js/evaluation.js"></script>
 	<script src="js/agent-run.js"></script>
 </body>
 </html>
