@@ -21,8 +21,10 @@ new checkout. Do not overwrite an existing directory.
 > position. Preserve those roles when our team is mirrored.
 
 The agent instructions already include the default testing and launch workflow;
-you can discuss changes to it with your agent. Agents must not change core
-libraries or invent tactics you have not provided.
+after every strategy revision, the agent should validate it and refresh or reopen
+the match without another prompt. You can discuss changes to this workflow with
+your agent. Agents must not change core libraries or invent tactics you have not
+provided.
 
 Specify the game, role per player, priorities, risk tolerance, and what
 "explore" or "try different strategies" means. Exploration can mean deterministic
@@ -33,9 +35,11 @@ on every call, so instance fields do not retain learning across moves.
 ## Required reading order for agents
 
 1. [ENGINE.md](ENGINE.md): source map and execution lifecycle.
-2. [GEOMETRY.md](GEOMETRY.md): board coordinates, mirrored angles, power, physics.
+2. [GEOMETRY.md](GEOMETRY.md): board coordinates, mirrored angles, power,
+   physics, and the [Sumo/Lava caveat and Sumo case](GEOMETRY.md#board-sizes-and-caveats).
 3. [GAMES.md](GAMES.md): the selected game's state contract and limitations.
-4. [AUTHORING.md](AUTHORING.md): translating intent, packaging, validation.
+4. [AUTHORING.md](AUTHORING.md): translating intent, packaging, and
+   [physical and live validation](AUTHORING.md#testing-intent-and-fidelity).
 5. Inspect the selected game's `init.js`, Game, Player, and Strategy sources.
    Source is authoritative when adding new games or investigating discrepancies.
 

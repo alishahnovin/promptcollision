@@ -65,7 +65,7 @@ contain relative vectors, not live Player objects. After elimination, counts var
   player and object collections. Win when the other team has no players.
 - A timer duration of 90 exists, but current Sumo game conditions do not implement
   timeout scoring. Simultaneous team elimination currently favors away.
-- Read the curved-field coordinate caveat in GEOMETRY.md.
+- Read the [curved-field coordinate caveat and Sumo case](GEOMETRY.md#sumo-case-observed-coordinate-and-movement-mismatch).
 
 ## Floor is Lava
 
@@ -77,5 +77,6 @@ contain relative vectors, not live Player objects. After elimination, counts var
 - Leave the ring or overlap a hole and the player is removed. Exact circle
   tangency is not overlap. Win when the other team has no players; simultaneous
   elimination currently favors away. No timed match end is implemented.
-- Read the curved-field coordinate caveat in GEOMETRY.md. Do not claim obstacle
+- Read the [curved-field coordinate caveat](GEOMETRY.md#board-sizes-and-caveats);
+  the Sumo case has not established Lava behavior. Do not claim obstacle
   avoidance is guaranteed by a single angle or by ignoring player radius.

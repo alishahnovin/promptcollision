@@ -28,6 +28,13 @@ which validation or launch steps were changed, skipped, or unavailable.
    distance below 30 requires overlap, and a center 15 units from a wall is
    inside the player's radius. Flag conflicts and ask for clarification rather
    than silently changing the requested value.
+5. Before relying on geometry, inspect the selected Player adapter, boundary
+   checks and movement/drag code. Trace world, canvas and strategy coordinates,
+   including a known physical point in both mirrored observations. See the
+   [Sumo/Lava caveat and Sumo evidence](GEOMETRY.md#board-sizes-and-caveats).
+   Prefer a solution based on available observations only when those observations
+   actually support it; explain unsupported guarantees instead of guessing offsets,
+   reversing angles without evidence, or changing engine code.
 
 ## Packaging
 
@@ -72,6 +79,21 @@ display label from the class name and rejects duplicate/incompatible strategies.
   agree, including away orientation and clamping. For ball-approach behavior,
   test actual movement when the player is between the ball and the opposing
   goal; an angle toward the goal is not necessarily movement toward the ball.
+- For geometry-sensitive behavior, run the first few turns from actual spawns
+  through the adapter at the default browser scale for both sides. Test alternate
+  scales before claiming support. If derived spawn data is reused, check the
+  next decision with a fresh strategy instance and document any reliance on a
+  complete opening roster or separate constructors for the two sides.
+- When a requested opening move must be inward, test its physical velocity
+  before collisions against the real ring center in the same coordinate space:
+  with outward radial vector `r = playerPosition - physicalCenter`, assert
+  `velocity.x * r.x + velocity.y * r.y < 0`. This sign check requires a
+  nonzero radial vector and applies only when inward motion is requested.
+  At an edge threshold, test just inside, exactly at, and just beyond it, and
+  advance the chosen motion with the engine's tick/drag rules. State whether
+  clearance is measured from the player center or outer edge. Test self-propelled
+  crossings separately from collision-driven movement; do not promise a
+  strategy can prevent the latter.
 - Run `tests/index.html` in a browser; add focused cases to an appropriate suite.
   The suite uses the real game/strategy registry and FileReader-based loader.
   Test support replaces match completion/logging and suppresses game-selection UI
@@ -89,6 +111,11 @@ display label from the class name and rejects duplicate/incompatible strategies.
   runner below, for both home and away. Inspect console decisions and errors;
   fix discrepancies in the strategy or tests and rerun. Test suite passes do not
   establish competitive strength.
+- Check the opening sequence, not only a successful launch. Report a few measured
+  decisions and relevant positions rather than dumping the whole log. Distinguish
+  approaching an opponent, aiming directly, actual contact, and elimination:
+  high power alone proves none of the last three. If an unchanged rerun repeats a
+  failure, say so instead of presenting it as a fix.
 - Explain where each user instruction lives in the implementation, what was
   tested, and remaining limits. Distinguish behaviors observed in the match logs
   from branches checked only by tests; an unobserved branch is not a live-match
@@ -112,6 +139,19 @@ limitation and stop rather than implementing a different strategy.
 Preserve upstream attribution, plain scripts, and dependency-free tests.
 
 ## Direct-file launch and console validation
+
+After the initial strategy and **every subsequent strategy iteration**, repeat
+the requested validation and match workflow without waiting for the user to ask.
+After tests pass, refresh the matching runner or reopen its complete URL so the
+new strategy is loaded (use the direct-file runner by default). Preserve the
+intended game, strategy, side, and any user-requested opponent or launch workflow.
+Verify the actual URL, a new started event and decisions from both teams, and
+whether observable decisions reflect the revision; leave the validated match
+open for the user. If tests fail or validation is blocked, fix what is permitted
+and rerun; otherwise explain the blocker and next step rather than presenting a
+stale or unvalidated match as the new iteration. Refreshing discards the prior
+run's in-memory evaluation log; prepare its optional evaluation first and
+preserve it only if the user chooses, as described below.
 
 Open the repository's `agent-run.html` using an absolute `file:///` URL and append
 `?game=Soccer&strategy=strategies/Soccer/GuardAttackExplore.js`. For example,

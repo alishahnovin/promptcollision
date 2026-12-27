@@ -12,6 +12,24 @@ behavior requires such changes. Never invent tactics, roles, priorities, or
 thresholds the user has not provided. Ask the user to supply consequential
 missing details rather than choosing a strategy for them.
 
+## Cross-game validation checklist
+
+- Before promising geometry-sensitive behavior, inspect the actual adapter,
+  boundary checks, movement and drag. Identify coordinate spaces and compare
+  both mirrored observations to a known physical point; see
+  [geometry caveats](AI/GEOMETRY.md#board-sizes-and-caveats).
+- Test physical movement through the real adapter from actual opening spawns on
+  both sides at the default scale, including the first few turns. Test other
+  scales only when claiming support. Check requested thresholds, collision
+  effects and any assumptions about fresh instances or shared state; see
+  [physical validation](AI/AUTHORING.md#testing-intent-and-fidelity).
+- Verify the actual launch URL, side, started event and decisions from both
+  teams. Inspect the opening sequence and report measured evidence separately
+  from synthetic tests and unobserved match outcomes.
+- Use only supported observations; do not guess coordinate offsets or angle
+  fixes. If the inputs cannot support a requested guarantee, explain the limit
+  instead of inventing tactics or modifying engine code.
+
 ## Default strategy workflow
 
 Follow this workflow without requiring the user to repeat it in their prompt.
@@ -32,20 +50,24 @@ launch steps that were changed, skipped, or could not be completed.
    conflicts and ask the user how to resolve them.
 4. By default, change only the requested strategy and its focused tests. Do not
    alter other strategies or launcher code to compensate for a strategy bug.
-5. Add and run deterministic strategy tests and the browser suite. Inspect the
-   actual results, fix failures within the permitted scope, and rerun before
-   launching a match. If validation cannot be inspected or a failure cannot be
-   resolved within these boundaries, tell the user what failed and what to do.
+5. After the initial implementation and every strategy iteration, without waiting
+   for another request, run deterministic strategy tests and the browser suite.
+   Inspect the actual results, fix failures within the permitted scope, and rerun
+   before launching a match. If validation cannot be inspected or a failure
+   cannot be resolved within these boundaries, tell the user what failed and
+   what to do.
    Open the direct-file runner against
    the selected game's random baseline, inspect its browser-console decisions,
    errors and results, and correct the strategy or its tests as necessary while
    staying faithful to the user. Test both home and away orientations, and
    distinguish behaviors observed in the match from those only unit-tested.
-6. When validated, launch the strategy in the direct-file runner for the user,
-   verify the browser's actual URL retains all query parameters and that the
-   match has started, and correct a lost or malformed URL before handing it over.
-   By default, do not start a local server. If browser or console access is
-   unavailable, report the unverified steps rather than claiming success.
+6. After each validated iteration, refresh the matching runner or reopen its
+   complete URL for the user without waiting to be asked (use the direct-file
+   runner by default). Preserve the intended game, strategy, side and opponent
+   workflow; verify the actual URL and a new started event and decisions, and
+   correct a lost or malformed URL before handing it over. By default, do not
+   start a local server. If browser or console access is unavailable, report the
+   unverified steps rather than claiming success.
 7. Prepare an optional Prompt Collision evaluation for each run, including failed
    or blocked runs. Separate evidence-backed recommendations for core engine
    bugs, game engine bugs, and future agent guidance; say when there is no
