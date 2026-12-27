@@ -27,6 +27,17 @@
 		#status.error { border-color: #b00020; color: #97001b; background: #fff5f5; }
 		#game { display: flex; justify-content: center; min-width: 0; }
 		#game canvas { display: block; max-width: 100%; height: auto; border: 0 solid #fff; background: #fff url("assets/fieldlogo.png") no-repeat center / 40%; }
+		[hidden] { display: none !important; }
+		.recovery, .summary { border: 1px solid #dce8e7; border-radius: 12px; background: #f7fbfa; padding: 18px; }
+		.recovery h3, .summary h3 { margin: 0 0 8px; font-size: 21px; font-weight: normal; }
+		.recovery p, .summary p { margin: 8px 0; }
+		.recovery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+		.recovery label { display: block; font-weight: bold; margin-bottom: 4px; }
+		.recovery select, .recovery input { width: 100%; padding: 9px; border: 1px solid #aeb9b7; border-radius: 8px; background: white; color: inherit; font: inherit; }
+		.button { display: inline-block; margin: 12px 12px 0 0; padding: 8px 14px; border: 2px solid #247ba0; border-radius: 9px; background: white; color: #247ba0; font: inherit; text-decoration: none; cursor: pointer; }
+		.scoreboard { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+		.scoreboard p { flex: 1 1 200px; margin: 0; padding: 12px; background: white; border-radius: 8px; overflow-wrap: anywhere; }
+		.summary-note { color: #666; font-size: 14px; }
 		.hint { margin: 18px 4px 0; color: #666; font-size: 14px; text-align: center; }
 		@media (max-width: 600px) {
 			.page { padding: 20px 14px 28px; }
@@ -34,6 +45,7 @@
 			.match { padding: 16px; }
 			.match-header h2 { font-size: 21px; }
 			.site-nav { gap: 16px; }
+			.recovery-grid { grid-template-columns: 1fr; }
 		}
 	</style>
 </head>
@@ -54,6 +66,29 @@
 					<span class="badge">offline ready</span>
 				</div>
 				<p id="status" role="status">Starting...</p>
+				<section id="recovery" class="recovery" hidden aria-labelledby="recovery-title">
+					<h3 id="recovery-title">Get your match running</h3>
+					<p id="recovery-help"></p>
+					<form id="recovery-form">
+						<div class="recovery-grid">
+							<div><label for="recovery-game">Game</label><select id="recovery-game" required></select></div>
+							<div><label for="recovery-strategy">Strategy</label><select id="recovery-strategy" required></select></div>
+							<div><label for="recovery-side">Your side</label><select id="recovery-side"><option value="home">Home</option><option value="away">Away</option></select></div>
+						</div>
+						<div id="recovery-file-container" hidden><label for="recovery-file">Strategy filename</label><input id="recovery-file" placeholder="MyStrategy.js" pattern="[A-Za-z0-9_-]+\.js" aria-describedby="recovery-file-hint"><p id="recovery-file-hint"></p></div>
+						<button class="button" type="submit">open match</button>
+						<a class="button" href="index.html">getting started</a>
+					</form>
+				</section>
+				<section id="summary" class="summary" hidden aria-labelledby="summary-title">
+					<h3 id="summary-title">Match complete</h3>
+					<p id="summary-result"></p>
+					<div class="scoreboard"><p id="summary-home"></p><p id="summary-away"></p></div>
+					<p id="summary-assessment"></p>
+					<p class="summary-note">One match against a random opponent does not establish strategy strength. Review the console decisions with your agent before changing tactics.</p>
+					<button id="replay" class="button" type="button">play again</button>
+					<a class="button" href="index.html">choose another match</a>
+				</section>
 				<div id="game"></div>
 			</section>
 			<p class="hint">Open your browser console to inspect decisions, errors, and match results.</p>

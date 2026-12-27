@@ -1,6 +1,7 @@
 Promise.all(pendingTests).then(function() {
 	var resultList = document.getElementById("results");
 	var summary = document.getElementById("summary");
+	resultList.replaceChildren();
 	startupErrors.forEach(function(error) {
 		testResults.push({ name: "Uncaught script or resource error", passed: false, error: error });
 	});
@@ -24,5 +25,6 @@ Promise.all(pendingTests).then(function() {
 	var failedCount = testResults.length - passedCount;
 	summary.textContent = passedCount + " passed, " + failedCount + " failed (" + testResults.length + " total)";
 	summary.className = failedCount ? "fail" : "pass";
+	document.getElementById("next-steps").hidden = !failedCount;
 	document.title = (failedCount ? "FAIL" : "PASS") + " - Prompt Collision tests";
 });

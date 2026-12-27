@@ -51,7 +51,12 @@ for all game IDs, URL parameters, and the default validation process.
 
 Run [tests/index.html](../tests/index.html) directly from a local file to check
 the engine, random baselines, direct runner and example. Both the runner and
-the tests are offline and dependency-free. The original
+the tests are offline and dependency-free. Wait for the test results; if any
+fail, share the listed details with your agent and rerun after fixing them. If
+the match opens without its parameters or a strategy cannot load, use the
+runner's recovery form and follow its next steps. A completed match shows its
+result and a factual review prompt; it does not automatically evaluate tactics.
+The original
 [interactive launcher](../codecollision.html) still loads Ace and a font from
 CDNs; its editor expects a class body, not the complete `.js` class.
 

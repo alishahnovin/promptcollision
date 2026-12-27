@@ -26,16 +26,24 @@ launch steps that were changed, skipped, or could not be completed.
    The options are Soccer, Soccer Chess, Soccer SML, Capture the Flag, Floor is
    Lava, and Sumo. Read the core and selected game sources and specifications.
 3. Implement only the user's stated strategy. Group questions about missing
-   roles, priorities, thresholds, tactics, and conflict resolution. Do not
-   substitute your own strategy or optimize beyond the user's instructions.
+   player IDs, roles, power, tolerances, thresholds, tactics, and conflict
+   resolution. Never turn an ambiguous answer into an assumed number. Check
+   requested distances and targets against the selected game's physics; flag
+   conflicts and ask the user how to resolve them.
 4. By default, change only the requested strategy and its focused tests. Do not
    alter other strategies or launcher code to compensate for a strategy bug.
-5. Add and run deterministic strategy tests. Open the direct-file runner against
+5. Add and run deterministic strategy tests and the browser suite. Inspect the
+   actual results, fix failures within the permitted scope, and rerun before
+   launching a match. If validation cannot be inspected or a failure cannot be
+   resolved within these boundaries, tell the user what failed and what to do.
+   Open the direct-file runner against
    the selected game's random baseline, inspect its browser-console decisions,
    errors and results, and correct the strategy or its tests as necessary while
    staying faithful to the user. Test both home and away orientations, and
    distinguish behaviors observed in the match from those only unit-tested.
-6. When validated, launch the strategy in the direct-file runner for the user.
+6. When validated, launch the strategy in the direct-file runner for the user,
+   verify the browser's actual URL retains all query parameters and that the
+   match has started, and correct a lost or malformed URL before handing it over.
    By default, do not start a local server. If browser or console access is
    unavailable, report the unverified steps rather than claiming success.
 

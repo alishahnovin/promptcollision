@@ -1,8 +1,3 @@
-var startupErrors = [];
-window.addEventListener("error", function(event) {
-	startupErrors.push(event.error || new Error("Failed to load " + (event.target.src || event.message)));
-}, true);
-
 Object.keys(CodeCollision.GameTypes).forEach(function(label) {
 	CodeCollision.RegisterGameType(label, CodeCollision.GameTypes[label]);
 });

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Failing suite fixture</title></head>
+<body>
+	<p id="summary"></p>
+	<div id="next-steps" hidden>Share the failed test details with your agent and rerun.</div>
+	<ol id="results"></ol>
+	<script src="../bootstrap.js"></script>
+	<script src="missing-test-resource.js"></script>
+	<script>
+		var testResults = [{ name: "Intentional failure", passed: false, error: new Error("Fixture failure") }];
+		var pendingTests = [];
+	</script>
+	<script src="../report.js"></script>
+</body>
+</html>

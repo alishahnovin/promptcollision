@@ -17,10 +17,17 @@ which validation or launch steps were changed, skipped, or unavailable.
    tolerances, power, switching conditions, and conflict priorities as applicable.
 3. Group consequential questions into one focused clarification. Ask the user
    to provide missing tactics, roles, priorities, and thresholds; do not invent
-   them or substitute a stronger but different play style.
+   them or substitute a stronger but different play style. Include relevant
+   player IDs, movement power, tolerances, and overlapping-condition priorities.
+   Do not interpret an ambiguous answer as a numerical default.
 4. Explain relevant engine limits before promising behavior. Teammate commands,
    persistent instance memory, ball ownership, and opponent velocity are not
-   available in the existing observation contract.
+   available in the existing observation contract. Check thresholds and target
+   positions against actual radii, walls, and adapter coordinates. For example,
+   a standard Soccer player has radius 20 and the ball radius 10: a center
+   distance below 30 requires overlap, and a center 15 units from a wall is
+   inside the player's radius. Flag conflicts and ask for clarification rather
+   than silently changing the requested value.
 
 ## Packaging
 
@@ -62,7 +69,9 @@ display label from the class name and rejects duplicate/incompatible strategies.
   conditions overlap, and exercise both orientations through the real adapters.
 - Assert chosen target/angle/power, not only "returned an object".
 - Exercise the real Player adapter to ensure observations and physical movement
-  agree, including away orientation and clamping.
+  agree, including away orientation and clamping. For ball-approach behavior,
+  test actual movement when the player is between the ball and the opposing
+  goal; an angle toward the goal is not necessarily movement toward the ball.
 - Run `tests/index.html` in a browser; add focused cases to an appropriate suite.
   The suite uses the real game/strategy registry and FileReader-based loader.
   Test support replaces match completion/logging and suppresses game-selection UI
@@ -71,6 +80,11 @@ display label from the class name and rejects duplicate/incompatible strategies.
   registration, adapter contracts, loading, and fresh-instance behavior.
   Use `assertStrategyResult` to reject malformed outputs in tests. This is a test
   assertion, not an engine input-validation guarantee.
+- Wait for the suite to finish and inspect the actual pass/fail results, not
+  merely the opened tab. Investigate failures, fix permitted strategy or test
+  issues, and rerun before launching. If a failure requires prohibited engine
+  changes or cannot be inspected, explain the blocker and next step rather than
+  presenting the launch as validated.
 - Run the full strategy against its game's random baseline using the direct-file
   runner below, for both home and away. Inspect console decisions and errors;
   fix discrepancies in the strategy or tests and rerun. Test suite passes do not
@@ -84,7 +98,9 @@ display label from the class name and rejects duplicate/incompatible strategies.
 For hovering or holding position, zero power stops applying a new impulse; it
 does not immediately cancel existing velocity. Inertia, drag, and collisions can
 carry the player outside the requested tolerance. Explain this to the user rather
-than promising a fixed position, and do not invent corrective tactics.
+than promising a fixed position, and do not invent corrective tactics. Likewise,
+full power can overshoot a waypoint; collisions and unavailable velocity data
+prevent guaranteeing a goal-directed ball hit.
 
 ## Scope discipline
 
@@ -137,3 +153,11 @@ The browser suite tests the launcher, registration, all random baselines, both
 orientations, and error handling. It cannot prove an agent actually cloned a
 repository, understood a prompt, or complied with these instructions; those
 require inspecting the agent's actions and the resulting strategy.
+
+After opening any match, inspect the browser's actual address and visible status:
+some launch methods drop the query string even if it was supplied. Confirm
+`game` and `strategy`, and the intended `side` (home is the default); wait for a started match and decisions on
+both teams. If the parameters were lost, reopen the complete URL or use the
+runner's recovery form; do not leave the user with an error page. If the runner
+reports a missing file or strategy error, follow its recovery guidance and rerun
+the tests before trying again. Report limitations if browser access is unavailable.

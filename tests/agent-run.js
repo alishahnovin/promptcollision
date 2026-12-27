@@ -49,7 +49,7 @@ function runAgentFrame(query, verify)
 			events.push(event.data);
 			try
 			{
-				if (verify(events)) { cleanup(); resolve(); }
+				if (verify(events, frame)) { cleanup(); resolve(); }
 			}
 			catch (error) { cleanup(); reject(error); }
 		}
@@ -91,13 +91,77 @@ randomBaselines.forEach(function(baseline) {
 	});
 });
 
-test("Direct-file runner reports the winner and scores when the game ends", function() {
-	return runAgentFrame("?game=Soccer&strategy=tests/fixtures/Soccer/FinishMatch.js", function(events) {
+["home", "away"].forEach(function(side) {
+	test("Direct-file runner shows a match summary for " + side, function() {
+	return runAgentFrame("?game=Soccer&strategy=tests/fixtures/Soccer/FinishMatch.js&side=" + side, function(events, frame) {
 		var error = events.find(function(event) { return event.type === "error"; });
 		if (error) { throw new Error(error.message); }
 		var finish = events.find(function(event) { return event.type === "finished"; });
 		if (!finish) { return false; }
 		assertEqual([finish.winner, finish.homeScore, finish.awayScore], ["home", 1, 0]);
+		var doc = frame.contentDocument;
+		assert(!doc.getElementById("summary").hidden);
+		assert(doc.getElementById("game").hidden);
+		assertEqual(doc.getElementById("summary-result").textContent,
+			side === "home" ? "Your strategy won. Time expired." : "The random opponent won. Time expired.");
+		assert(doc.getElementById("summary-home").textContent.indexOf("score 1") !== -1);
+		assert(doc.getElementById("summary-away").textContent.indexOf("score 0") !== -1);
+		assert(doc.getElementById("summary-assessment").textContent.indexOf("Your strategy (" + side + ")") !== -1);
+		return true;
+	});
+	});
+});
+
+test("A drawn match shows a score-based review without claiming a winner", function() {
+	return runAgentFrame("?game=Soccer&strategy=tests/fixtures/Soccer/DrawMatch.js", function(events, frame) {
+		var error = events.find(function(event) { return event.type === "error"; });
+		if (error) { throw new Error(error.message); }
+		if (!events.some(function(event) { return event.type === "finished"; })) { return false; }
+		var doc = frame.contentDocument;
+		assertEqual(doc.getElementById("summary-result").textContent, "The match ended in a draw. Time expired.");
+		assert(doc.getElementById("summary-assessment").textContent.indexOf("No points were scored") !== -1);
+		return true;
+	});
+});
+
+test("An elimination match reports surviving players instead of unused scores", function() {
+	return runAgentFrame("?game=Sumo&strategy=tests/fixtures/Sumo/FinishMatch.js", function(events, frame) {
+		var error = events.find(function(event) { return event.type === "error"; });
+		if (error) { throw new Error(error.message); }
+		if (!events.some(function(event) { return event.type === "finished"; })) { return false; }
+		var doc = frame.contentDocument;
+		assertEqual(doc.getElementById("summary-result").textContent, "Your strategy won. A team was eliminated.");
+		assert(doc.getElementById("summary-home").textContent.indexOf("3 players remaining") !== -1);
+		assert(doc.getElementById("summary-away").textContent.indexOf("0 players remaining") !== -1);
+		return true;
+	});
+});
+
+test("Runner recovers a missing-query launch through the game and strategy form", function() {
+	var submitted = false;
+	return runAgentFrame("", function(events, frame) {
+		var error = events.find(function(event) { return event.type === "error"; });
+		if (!error) { return false; }
+		if (!submitted)
+		{
+			var doc = frame.contentDocument;
+			assert(!doc.getElementById("recovery").hidden);
+			assertEqual(doc.getElementById("status").textContent, "Choose a game and strategy to start your match.");
+			assert(doc.getElementById("recovery-help").textContent.indexOf("Select a game") !== -1);
+			var game = doc.getElementById("recovery-game");
+			game.value = "Soccer";
+			game.dispatchEvent(new frame.contentWindow.Event("change"));
+			doc.getElementById("recovery-strategy").value = "random";
+			doc.getElementById("recovery-side").value = "away";
+			submitted = true;
+			doc.getElementById("recovery-form").requestSubmit();
+			return false;
+		}
+		var started = events.find(function(event) { return event.type === "started"; });
+		if (!started) { return false; }
+		var url = new URL(frame.contentWindow.location.href);
+		assertEqual([url.searchParams.get("game"), url.searchParams.get("strategy"), url.searchParams.get("side")],
+			["Soccer", "strategies/Soccer/RandomSoccer.js", "away"]);
 		return true;
 	});
 });
@@ -116,10 +180,20 @@ test("Direct-file runner reports the winner and scores when the game ends", func
 	{ name: "strategy exception", query: "?game=Soccer&strategy=tests/fixtures/Soccer/ThrowingStrategy.js", message: "Intentional strategy failure" }
 ].forEach(function(scenario) {
 	test("Direct-file runner reports " + scenario.name, function() {
-		return runAgentFrame(scenario.query, function(events) {
+		return runAgentFrame(scenario.query, function(events, frame) {
 			var error = events.find(function(event) { return event.type === "error"; });
 			if (!error) { return false; }
 			assert(error.message.indexOf(scenario.message) !== -1, error.message);
+			var doc = frame.contentDocument;
+			assert(!doc.getElementById("recovery").hidden);
+			assert(doc.getElementById("recovery-help").textContent.length > 0);
+			if (scenario.name === "missing file")
+			{
+				assertEqual(doc.getElementById("recovery-game").value, "Soccer");
+				assertEqual(doc.getElementById("recovery-strategy").value, "custom");
+				assertEqual(doc.getElementById("recovery-file").value, "Missing.js");
+				assert(doc.getElementById("recovery-help").textContent.indexOf("exists") !== -1);
+			}
 			return true;
 		});
 	});

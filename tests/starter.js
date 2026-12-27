@@ -97,3 +97,28 @@ test("Starter identifies a copied prompt that changed while copying", async func
 	await Promise.resolve();
 	assert(doc.querySelector("#copy-status").textContent.indexOf("earlier prompt") !== -1);
 });
+
+test("A failed suite reports test and resource failures with next steps", function() {
+	return new Promise(function(resolve, reject) {
+		var frame = document.createElement("iframe");
+		var timer = setTimeout(function() { frame.remove(); reject(new Error("Failure fixture timed out")); }, 10000);
+		frame.hidden = true;
+		frame.onload = function() {
+			try
+			{
+				var doc = frame.contentDocument;
+				assertEqual(doc.title, "FAIL - Prompt Collision tests");
+				assert(doc.getElementById("summary").textContent.indexOf("2 failed") !== -1);
+				assert(!doc.getElementById("next-steps").hidden);
+				assert(doc.getElementById("results").textContent.indexOf("Intentional failure") !== -1);
+				assert(doc.getElementById("results").textContent.indexOf("missing-test-resource.js") !== -1);
+				clearTimeout(timer);
+				frame.remove();
+				resolve();
+			}
+			catch (error) { clearTimeout(timer); frame.remove(); reject(error); }
+		};
+		frame.src = "fixtures/failing-suite.html";
+		document.body.appendChild(frame);
+	});
+});
