@@ -18,5 +18,5 @@ window.addEventListener("error", function(event) {
 		item.textContent = "FAIL: " + error.message;
 		results.appendChild(item);
 	}
-	document.title = "FAIL - Prompt Collision tests";
+	document.title = "FAIL - Prompt | Collision tests";
 }, true);

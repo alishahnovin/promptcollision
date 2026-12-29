@@ -205,8 +205,8 @@ the tests before trying again. Report limitations if browser access is unavailab
 ## Optional project evaluation
 
 For every run, including failures, prepare an evaluation the user may choose to
-give a Prompt Collision coding agent. The direct-file runner's **help improve
-Prompt Collision** panel prepares a local prompt from its event log; refresh it
+give a Prompt | Collision coding agent. The direct-file runner's **help improve
+Prompt | Collision** panel prepares a local prompt from its event log; refresh it
 for a current snapshot. It retains the latest 500 events and marks omissions;
 startup, error, and finish details are also summarized. It does not collect
 general browser-console messages, test results, or the agent's own observations.

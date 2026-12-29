@@ -1,4 +1,4 @@
-# Prompt Collision agent entry point
+# Prompt | Collision agent entry point
 
 Before writing or changing a strategy, read [AI/README.md](AI/README.md)
 and follow its reading order. It links the engine architecture, coordinate and
@@ -68,7 +68,7 @@ launch steps that were changed, skipped, or could not be completed.
    correct a lost or malformed URL before handing it over. By default, do not
    start a local server. If browser or console access is unavailable, report the
    unverified steps rather than claiming success.
-7. Prepare an optional Prompt Collision evaluation for each run, including failed
+7. Prepare an optional Prompt | Collision evaluation for each run, including failed
    or blocked runs. Separate evidence-backed recommendations for core engine
    bugs, game engine bugs, and future agent guidance; say when there is no
    supported recommendation. Include relevant test/console logs, reproduction
@@ -78,7 +78,7 @@ launch steps that were changed, skipped, or could not be completed.
    externally without the user's choice. Recommendations do not authorize
    changing engine code during strategy work.
 
-Prompt Collision is a vanilla JavaScript/HTML variant of
+Prompt | Collision is a vanilla JavaScript/HTML variant of
 [Code Collision](https://github.com/alishahnovin/codecollision).
 Preserve the original runtime and public class names (`CodeCollision`,
 `SoccerStrategy`, etc.). Do not introduce package managers, build steps, plugins,

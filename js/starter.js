@@ -22,7 +22,7 @@ var PromptCollisionStarter = (function() {
 			var option = game.options[game.selectedIndex];
 			var ready = !!game.value && !!text;
 			prompt.value = ready ?
-				"Obtain the complete Prompt Collision repository if needed: https://github.com/alishahnovin/promptcollision.git. Read AGENTS.md and AI/README.md, then inspect the core engine and selected game's specifications and source.\n\n" +
+				"Obtain the complete Prompt | Collision repository if needed: https://github.com/alishahnovin/promptcollision.git. Read AGENTS.md and AI/README.md, then inspect the core engine and selected game's specifications and source.\n\n" +
 				"Game: " + option.textContent.trim() + "\n\nMy strategy:\n" + text : "";
 			copy.disabled = !ready;
 			copyStatus.textContent = "";

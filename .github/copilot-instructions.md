@@ -1,4 +1,4 @@
-# Prompt Collision
+# Prompt | Collision
 
 Read [the root agent entry point](../AGENTS.md) and
 [the AI guide](../AI/README.md) before implementing strategies.

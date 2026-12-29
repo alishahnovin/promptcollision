@@ -32,7 +32,7 @@ test("Starter prepares the selected game's prompt without inventing tactics", fu
 	starterChange(description, "Player 1 always attacks.\nAsk me about the rest.", "input");
 	assert(!copy.disabled);
 	assertEqual(prompt.value,
-		"Obtain the complete Prompt Collision repository if needed: https://github.com/alishahnovin/promptcollision.git. Read AGENTS.md and AI/README.md, then inspect the core engine and selected game's specifications and source.\n\n" +
+		"Obtain the complete Prompt | Collision repository if needed: https://github.com/alishahnovin/promptcollision.git. Read AGENTS.md and AI/README.md, then inspect the core engine and selected game's specifications and source.\n\n" +
 		"Game: Soccer\n\nMy strategy:\nPlayer 1 always attacks.\nAsk me about the rest.");
 	starterChange(game, "Sumo");
 	assert(prompt.value.indexOf("Game: Sumo") !== -1);
@@ -117,7 +117,7 @@ test("A failed suite reports test and resource failures with next steps", functi
 			try
 			{
 				var doc = frame.contentDocument;
-				assertEqual(doc.title, "FAIL - Prompt Collision tests");
+				assertEqual(doc.title, "FAIL - Prompt | Collision tests");
 				assert(doc.getElementById("summary").textContent.indexOf("2 failed") !== -1);
 				assert(!doc.getElementById("next-steps").hidden);
 				assert(doc.getElementById("results").textContent.indexOf("Intentional failure") !== -1);

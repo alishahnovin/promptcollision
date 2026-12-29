@@ -26,5 +26,5 @@ Promise.all(pendingTests).then(function() {
 	summary.textContent = passedCount + " passed, " + failedCount + " failed (" + testResults.length + " total)";
 	summary.className = failedCount ? "fail" : "pass";
 	document.getElementById("next-steps").hidden = !failedCount;
-	document.title = (failedCount ? "FAIL" : "PASS") + " - Prompt Collision tests";
+	document.title = (failedCount ? "FAIL" : "PASS") + " - Prompt | Collision tests";
 });

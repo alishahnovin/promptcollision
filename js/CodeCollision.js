@@ -267,7 +267,7 @@ class CodeCollision
 		
 		CodeCollision.Container.className = "gameContainer";
 		
-		document.title = ("code / collision: " + CodeCollision.GameType.label).toLowerCase();
+		document.title = ("prompt | collision: " + CodeCollision.GameType.label).toLowerCase();
 		CodeCollision.PresentHeader();
 		
 		CodeCollision.ShowInGameOptions(false);
@@ -468,7 +468,7 @@ class CodeCollision
 		h1.innerHTML = '<span class="home">'+team1.label+'</span> vs. <span class="away">'+team2.label+'</span>';
 		CodeCollision.Container.appendChild(h1);
 		
-		document.title = ("code / collision: " + CodeCollision.GameType.label + " - " + team1.label + " vs. " + team2.label).toLowerCase();
+		document.title = ("prompt | collision: " + CodeCollision.GameType.label + " - " + team1.label + " vs. " + team2.label).toLowerCase();
 		
 		setTimeout(function() { CodeCollision.StartMatch(team1, team2); }, 3000);
 	}
@@ -546,7 +546,7 @@ class CodeCollision
 			return;
 		}
 		
-		document.title = ("code / collision: " + CodeCollision.GameType.label).toLowerCase();
+		document.title = 		("prompt | collision: " + CodeCollision.GameType.label).toLowerCase();
 		
 		CodeCollision.ShowInGameOptions(false);
 		CodeCollision.Container.className = "gameContainer";

@@ -1,6 +1,6 @@
 # Start here: prompt a strategy
 
-Prompt Collision keeps Code Collision's game engine and lets you describe a
+Prompt | Collision keeps Code Collision's game engine and lets you describe a
 team's behavior to a coding agent. The agent writes a local strategy file; no AI
 service is called by the game. Open [the user entry point](../index.html).
 Choose a game, describe your strategy, then copy the prepared prompt into your
@@ -61,7 +61,7 @@ the match opens without its parameters or a strategy cannot load, use the
 runner's recovery form and follow its next steps. A completed match shows its
 result and a factual review prompt; it does not automatically evaluate tactics.
 Each run also collects a bounded local runner log for an optional project
-evaluation prompt. Open **help improve Prompt Collision** to review and copy it;
+evaluation prompt. Open **help improve Prompt | Collision** to review and copy it;
 it asks an agent about evidence-backed engine bugs and future guidance, not
 in-game tactics. No data is sent automatically. Review the log for sensitive
 details and add relevant test or agent observations yourself before sharing.
