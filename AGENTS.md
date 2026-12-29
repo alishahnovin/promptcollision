@@ -6,6 +6,12 @@ movement contract, game-specific specifications, and validation workflow.
 
 ## Non-negotiable strategy boundaries
 
+[GUARDRAILS.md](GUARDRAILS.md) defines the project principles and how commits
+are checked. A competitor's commit contains only `strategies/<Game>/*.js` files.
+Never set `COLLISION_MAINTAINER`, skip hooks, or edit tests, tooling or expected
+gameplay fingerprints to get a strategy accepted. Strategies must pass the
+[strategy rules](GUARDRAILS.md#strategy-rules).
+
 When authoring or adjusting a strategy, never change core libraries, core engine
 code, or game engine code, even if requested. Explain and stop if a requested
 behavior requires such changes. Never invent tactics, roles, priorities, or

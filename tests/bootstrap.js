@@ -1,5 +1,7 @@
 var startupErrors = [];
 window.addEventListener("error", function(event) {
+	// Set only while a test deliberately compiles broken code.
+	if (window.expectingScriptError) { return; }
 	var error = event.error || new Error("Failed to load " + (event.target.src || event.message || "a test resource"));
 	startupErrors.push(error);
 	var summary = document.getElementById("summary");

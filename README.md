@@ -13,8 +13,13 @@ per-game observations, known limitations, and validation. A tested
 
 All upstream code and Git history are retained. Runtime class names and
 `codecollision.html` remain compatible; no AI SDK, packages, or build step were
-added. The landing page and tests work offline; the inherited launcher still
-loads Ace and a font from CDNs. Preserve the upstream [LICENSE](LICENSE).
+added. Everything runs offline: the editor is built in and the Didact Gothic font
+is included with its [license](assets/fonts/DidactGothic-OFL.txt). Preserve the
+upstream [LICENSE](LICENSE).
+
+**Contributing or competing?** Read [GUARDRAILS.md](GUARDRAILS.md): competitors
+change only strategy files, and every commit must pass the tests and principle
+checks (`git config core.hooksPath .githooks`, once per clone).
 
 ## Original Code Collision documentation
 
@@ -88,7 +93,7 @@ Right now, the idea is anyone to host their own "events." That is:
 1.  Grab the code / collision repo.
 2. Launch codecollision.html in the top level directory.
 3. Select one of the games from the drop-down list.
-4. Hit **Edit** to use the built-in  [Ace Editor ](https://ace.c9.io/ "Ace Editor ") to build your strategy.
+4. Hit **Edit** to use the built-in editor to build your strategy.
 5. You can test your strategy in real-time by hitting **Run**.
 6. When you are happy with your strategy hit **Export** to save your strategy as a .JS file.
 7. You can then load your strategy and others on the game screen by clicking **Load**.
@@ -97,13 +102,15 @@ Right now, the idea is anyone to host their own "events." That is:
 # Running the tests
 Open `tests/index.html` directly in a browser. The standalone test page covers shared classes, current game types, and browser rendering without a build step, external packages, or network access.
 
+`sh tools/check.sh` runs that page and the principle checks in a headless browser.
+
 The Prompt | Collision suites also cover the example's role fidelity, mirrored
 scenarios, immutable observations, valid movement outputs, the real game/strategy
 registry, and asynchronous loading of an agent-generated file. The result summary
 waits for file-loading tests and reports uncaught script/resource errors.
 `tests/strategy-contracts.js` demonstrates checks agents can reuse for new plans.
-These checks validate generated outputs in tests; the engine does not itself
-reject every malformed strategy result. Passing tests does not establish a win rate.
+These checks validate generated outputs in tests; the engine also replaces
+non-finite strategy results with safe numbers. Passing tests does not establish a win rate.
 
 # Check out a demo
 [![code / collision demo](https://www.codecollision.dev/video.png)](https://www.youtube.com/watch?v=89jUgw39IP8)

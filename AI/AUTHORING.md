@@ -64,6 +64,8 @@ live in the class to avoid collisions with other loaded strategies.
 
 The file loader executes the complete class. The built-in editor adds the class
 declaration and registration itself, so paste only methods/class-body code there.
+Both reject code that breaks the [strategy rules](../GUARDRAILS.md#strategy-rules),
+for example template literals, browser access or changes to built-ins.
 Select the compatible game before loading the file. Registration derives the
 display label from the class name and rejects duplicate/incompatible strategies.
 

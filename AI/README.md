@@ -66,8 +66,9 @@ it asks an agent about evidence-backed engine bugs and future guidance, not
 in-game tactics. No data is sent automatically. Review the log for sensitive
 details and add relevant test or agent observations yourself before sharing.
 The original
-[interactive launcher](../codecollision.html) still loads Ace and a font from
-CDNs; its editor expects a class body, not the complete `.js` class.
+[interactive launcher](../codecollision.html) also runs offline; its editor
+expects a class body, not the complete `.js` class. Run `sh tools/check.sh` for
+the full suite plus the [project principle checks](../GUARDRAILS.md).
 
 ## Boundaries
 

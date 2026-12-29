@@ -201,7 +201,8 @@ test("Real file loader registers a complete agent-generated class and runs its r
 	var originalSetTimeout = window.setTimeout;
 	var completionTimer;
 	CodeCollision.GameType = CodeCollision.GameTypes["Soccer"];
-	CodeCollision.Strategies = [];
+	// A file may extend a strategy only after that strategy has been loaded.
+	CodeCollision.Strategies = [GuardAttackExplore];
 	CodeCollision.Editor = { enabled: false };
 	window.setInterval = function() {
 		var id = originalSetInterval.apply(window, arguments);
@@ -223,8 +224,8 @@ test("Real file loader registers a complete agent-generated class and runs its r
 			], "LoadedPromptPlan.js", { type: "text/javascript" });
 			CodeCollision.LoadStrategies({ target: { files: [file] } });
 		});
-		assertEqual(CodeCollision.Strategies.length, 1);
-		var Plan = CodeCollision.Strategies[0];
+		assertEqual(CodeCollision.Strategies.length, 2);
+		var Plan = CodeCollision.Strategies[1];
 		assertEqual(Plan.label, "LoadedPromptPlan");
 		["-1", "0", "1"].forEach(function(id) {
 			assertEqual(new Plan().execute(promptState(id)), new GuardAttackExplore().execute(promptState(id)));
