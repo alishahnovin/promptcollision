@@ -1,5 +1,7 @@
 # Prompt | Collision
 
+<p align="center"><img width="1600" height="800" alt="image" src="https://github.com/user-attachments/assets/52af3b0a-d86a-43a5-b8a6-df82b1c2b7a0" alt="prompt | collision" /></p>
+
 An AI-authoring variant of [Code Collision](https://github.com/alishahnovin/codecollision):
 prompt a coding agent with your team's play style, then run its strategy as ordinary
 JavaScript in the original game engine.
