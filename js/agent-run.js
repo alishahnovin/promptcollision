@@ -27,7 +27,8 @@
 		SoccerSML: { label: "Soccer SML", random: "strategies/SoccerSML/RandomSoccerSML.js" },
 		CaptureTheFlag: { label: "Capture the Flag", random: "strategies/CaptureTheFlag/RandomCaptureTheFlag.js" },
 		FloorIsLava: { label: "Floor is Lava", random: "strategies/FloorIsLava/RandomFloorIsLava.js" },
-		Sumo: { label: "Sumo", random: "strategies/Sumo/RandomSumo.js" }
+		Sumo: { label: "Sumo", random: "strategies/Sumo/RandomSumo.js" },
+		RollerDerby: { label: "Roller Derby", random: "strategies/RollerDerby/RandomRollerDerby.js" }
 	};
 	var activeGame = null;
 	var failed = false;
@@ -297,6 +298,17 @@
 			if (scored && ownTeam.score === 0) { review = "No points were scored by your team; review its attacking decisions and opportunities with your agent."; }
 			else if (scored && otherTeam.score > 0) { review = "Your team conceded " + otherTeam.score + "; review the decisions around those scores with your agent."; }
 			else if (!scored && ownTeam.players.length < 3) { review = "Your team lost players; review their decisions and positions with your agent."; }
+			if (gameKey === "RollerDerby")
+			{
+				var bestLap = function(team) {
+					var best = Math.max.apply(null, team.players.map(function(player) { return player.progress; }));
+					return "best lap " + Math.max(0, Math.min(100, Math.floor(best * 100))) + "%";
+				};
+				homeValue = bestLap(activeGame.homeTeam);
+				awayValue = bestLap(activeGame.awayTeam);
+				if (winnerSide) { result += " A player completed the lap."; }
+				review = "Review your players' angles and contact with other players with your agent.";
+			}
 			status.textContent = choice.label + " match finished.";
 			document.getElementById("summary-result").textContent = result;
 			document.getElementById("summary-home").textContent = "Home: " + home.label + " - " + homeValue;

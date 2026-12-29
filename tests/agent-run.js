@@ -4,7 +4,8 @@ var randomBaselines = [
 	{ game: "SoccerSML", label: "Soccer SML", type: RandomSoccerSML },
 	{ game: "CaptureTheFlag", label: "Capture the Flag", type: RandomCaptureTheFlag },
 	{ game: "FloorIsLava", label: "Floor is Lava", type: RandomFloorIsLava },
-	{ game: "Sumo", label: "Sumo", type: RandomSumo }
+	{ game: "Sumo", label: "Sumo", type: RandomSumo },
+	{ game: "RollerDerby", label: "Roller Derby", type: RandomRollerDerby }
 ];
 
 test("Evaluation retains bounded immutable logs and preserves lifecycle evidence", function() {
@@ -189,6 +190,19 @@ test("An elimination match reports surviving players instead of unused scores", 
 	});
 });
 
+test("A Roller Derby finish reports each team's best lap", function() {
+	return runAgentFrame("?game=RollerDerby&strategy=tests/fixtures/RollerDerby/FinishMatch.js", function(events, frame) {
+		var error = events.find(function(event) { return event.type === "error"; });
+		if (error) { throw new Error(error.message); }
+		if (!events.some(function(event) { return event.type === "finished"; })) { return false; }
+		var doc = frame.contentDocument;
+		assertEqual(doc.getElementById("summary-result").textContent, "Your strategy won. A player completed the lap.");
+		assert(doc.getElementById("summary-home").textContent.indexOf("best lap 100%") !== -1);
+		assert(doc.getElementById("summary-away").textContent.indexOf("best lap 0%") !== -1);
+		return true;
+	});
+});
+
 test("Runner recovers a missing-query launch through the game and strategy form", function() {
 	var submitted = false;
 	return runAgentFrame("", function(events, frame) {
@@ -219,7 +233,7 @@ test("Runner recovers a missing-query launch through the game and strategy form"
 });
 
 [
-	{ name: "missing game", query: "", message: "Options: Soccer, SoccerChess, SoccerSML, CaptureTheFlag, FloorIsLava, Sumo" },
+	{ name: "missing game", query: "", message: "Options: Soccer, SoccerChess, SoccerSML, CaptureTheFlag, FloorIsLava, Sumo, RollerDerby" },
 	{ name: "unknown game", query: "?game=__proto__", message: "Choose a game" },
 	{ name: "missing strategy", query: "?game=Soccer", message: "Provide a repository-relative strategy" },
 	{ name: "invalid path", query: "?game=Soccer&strategy=../other.js", message: "Strategy path must" },

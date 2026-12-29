@@ -17,6 +17,10 @@ relative to the observing player's orientation. Do not mirror it a second time.
 
 ## Angle contract (degrees)
 
+Roller Derby is the exception: its angles follow the curve of the track and are
+not mirrored. See [its contract](GAMES.md#roller-derby). The rest of this section
+applies to the other games.
+
 | Angle | Relative direction |
 | --- | --- |
 | 0 | Forward |

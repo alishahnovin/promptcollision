@@ -9,7 +9,7 @@ which validation or launch steps were changed, skipped, or unavailable.
 
 1. Obtain the full repository and read the core and selected game's source and
    specifications. If the game is unspecified, stop and ask the user to choose
-   Soccer, Soccer Chess, Soccer SML, Capture the Flag, Floor is Lava, or Sumo.
+   Soccer, Soccer Chess, Soccer SML, Capture the Flag, Floor is Lava, Sumo, or Roller Derby.
    Confirm the requested player count is supported.
 2. Translate prose into an explicit ID-to-role table, priorities, and measurable
    scenarios. Resolve phrases such as "one player" versus player ID `"1"`, "near"
@@ -163,7 +163,7 @@ single `.js` file directly inside `strategies/<game ID>/`, with an alphanumeric,
 hyphen, or underscore filename, and must register exactly one compatible class.
 
 Game IDs are `Soccer`, `SoccerChess`, `SoccerSML`, `CaptureTheFlag`,
-`FloorIsLava`, and `Sumo`. The runner requires an explicit game and strategy; it
+`FloorIsLava`, `Sumo`, and `RollerDerby`. The runner requires an explicit game and strategy; it
 does not choose either. The generated team is home by default. Append
 `&side=away` to test mirrored play, or `&side=home` explicitly. The opponent is
 the selected game's bundled random strategy, which independently samples angle

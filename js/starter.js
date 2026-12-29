@@ -73,6 +73,13 @@ var PromptCollisionStarter = (function() {
 					example.textContent = "guard / attack / explore example";
 					strategy.appendChild(example);
 				}
+				if (game.value === "RollerDerby")
+				{
+					var skater = root.createElement("option");
+					skater.value = "justKeepSkating.js";
+					skater.textContent = "just keep skating example";
+					strategy.appendChild(skater);
+				}
 				var custom = root.createElement("option");
 				custom.value = "custom";
 				custom.textContent = "my strategy file";

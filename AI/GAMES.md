@@ -67,6 +67,33 @@ contain relative vectors, not live Player objects. After elimination, counts var
   timeout scoring. Simultaneous team elimination currently favors away.
 - Read the [curved-field coordinate caveat and Sumo case](GEOMETRY.md#sumo-case-observed-coordinate-and-movement-mismatch).
 
+## Roller Derby
+
+- Base: `RollerDerbyStrategy`; adapter: `RollerDerbyPlayer`; field:
+  `RollerDerbyField` (all in `js/RollerDerby/`).
+- IDs: `"1"`, `"2"`, `"3"`, ordered front to back on the starting grid.
+- Rink track (a rounded rectangle with the center removed): 1200 x 700, track
+  width 200, outer wall corner radius 280, inner wall corner radius 80, player
+  radius 20, drag 1.025. Both walls rebound players. Teams race the same way,
+  counter-clockwise on screen. A lap along the middle of the track is about 2691.
+- Start: a 3-deep, 2-lane checkerboard behind the dashed line at the bottom
+  center. Home has two inner-lane spots (IDs 1 and 3); away has one (ID 2).
+- **Angles are relative to the track, not to screen axes or team mirroring:** 0 is
+  forward along the track at the player's position, 180 backward, 90 toward the
+  inner wall, -90 toward the outer wall. There is no away-team mirroring.
+- State: `id, position, field, teamMates, otherTeam, closest, furthest, leader`.
+  `field` is `{ width, height, innerRadius, outerRadius, length, playerRadius }`,
+  where the radii are the wall corner radii. `position` is
+  `{ x, y, progress, lane }`: x/y from the top-left of the rink's bounding box,
+  progress in laps (negative behind the line, 1 finishes), lane 0 (inner wall) to
+  1 (outer wall).
+- Every other player is `{ id, isTeamMate, angle, distance, x, y, progress, lane }`.
+  `closest`/`furthest` are by straight-line distance and `leader` by progress;
+  all three consider both teams and exclude the executing player. A straight line
+  to a player around a corner can be blocked by the inner wall.
+- Win: first player whose center completes a full lap and crosses the line.
+  Skating backwards over the line does not count. Timeout 180 seconds is a draw.
+
 ## Floor is Lava
 
 - Base: `FloorIsLavaStrategy`; adapter: `FloorIsLavaPlayer`.

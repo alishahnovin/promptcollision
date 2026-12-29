@@ -134,6 +134,14 @@ test("Round robin handles no strategies and a single self-play strategy", functi
 	});
 });
 
+test("Roller Derby strategies clamp requested power to the shared range", function() {
+	[[-10, 0], [50, 5], [1000, 10]].forEach(function(pair) {
+		var game = createGame(RollerDerbyGame, createStrategy(0, pair[0]));
+		var vector = game.homeTeam.players[0].setDirection();
+		assertClose(Math.hypot(vector.vx, vector.vy), pair[1], 1e-10);
+	});
+});
+
 test("Player adapters construct a fresh strategy instance for every decision", function() {
 	var Plan = class extends SoccerStrategy
 	{

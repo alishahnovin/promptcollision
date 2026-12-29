@@ -42,6 +42,16 @@ test("Starter prepares the selected game's prompt without inventing tactics", fu
 	assertEqual(prompt.value, "");
 });
 
+test("Starter offers the Roller Derby example strategy", function() {
+	var doc = starterFixture();
+	var game = doc.querySelector("#game-choice");
+	game.add(new Option("Roller Derby", "RollerDerby"));
+	starterChange(game, "RollerDerby");
+	starterChange(doc.querySelector("#strategy-choice"), "justKeepSkating.js");
+	assertEqual(doc.querySelector("#run-strategy").getAttribute("href"),
+		"agent-run.html?game=RollerDerby&strategy=strategies%2FRollerDerby%2FjustKeepSkating.js");
+});
+
 test("Starter creates local match links only for the selected game and valid strategy", function() {
 	var doc = starterFixture();
 	var game = doc.querySelector("#game-choice");
