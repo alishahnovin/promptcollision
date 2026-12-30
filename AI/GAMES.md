@@ -45,15 +45,25 @@ contain relative vectors, not live Player objects. After elimination, counts var
 ## Capture the Flag
 
 - Base: `CaptureTheFlagStrategy`; adapter: `CaptureTheFlagPlayer`.
-- IDs: `"-1"`, `"0"`, `"1"`; field `{ width, height }`.
+- IDs: `"-1"`, `"0"`, `"1"`; field `{ width, height, endZone }`.
 - State: `id, position, field, teamMates, otherTeam, ownFlag, otherFlag,
-  ownScore, otherScore`.
+  hasFlag, ownScore, otherScore`.
 - Player vectors also contain `ownFlag`/`otherFlag` with angle/distance from
-  that other player's perspective. Top-level flags are full relative vectors.
-- Flags are physical circles (radius 10); players radius 20. Push the opponent's
-  flag into your own team's region to score. Flags are not carried inventory.
-- Win: three captures; timeout 90 seconds chooses leader or draw. Positions
-  reset after non-final points.
+  that other player's perspective, plus `hasFlag` and `roundsOut` (above 0 while
+  captured; such a player is outside the field). Top-level flags are full
+  relative vectors plus `carried`. `hasFlag` means this player is the carrier.
+- Flags are not physical objects. Each sits halfway up its own end, 15 units in
+  from the line. Touching the enemy flag picks it up; only one player holds it,
+  and it moves with the holder. A carrier's flag vector has distance 0.
+- A new bump between teammates passes a carried flag to the other player.
+- Each end has a full-height end zone one player wide (`field.endZone`, 40). The
+  carrier scores when its center enters its own end zone (`position.x < 40`).
+- An opposing bump captures a player whose center is on the opposing half (both,
+  if both are). A captured carrier's flag returns to its spot. The player waits
+  outside the field for three rounds (turns), then returns at the center of its
+  half, shifted if occupied, and moves that round. Players have radius 20.
+- Win: three points; timeout 90 seconds chooses leader or draw. Positions, flags
+  and captures reset after non-final points.
 
 ## Sumo
 

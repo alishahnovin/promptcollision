@@ -49,7 +49,8 @@ Current adapters clamp `power/10` to [0, 10]. Soccer multiplies each velocity
 component by `MEDIUM / player.radius` (MEDIUM is 20). Sumo, Lava and CTF do not.
 Zero power chooses no impulse; this is not an immediate brake on residual velocity.
 Physics uses inertia, drag and object collisions. Contact is how players move
-the soccer ball or flags; there is no separate kick/capture API.
+the soccer ball or take, pass and tag in Capture the Flag; there is no separate
+kick/capture API.
 
 Objects use radius as collision mass. Non-overlapping circles do not collide;
 strictly overlapping circles exchange momentum and are separated. Rectangular
