@@ -28,7 +28,8 @@
 		CaptureTheFlag: { label: "Capture the Flag", random: "strategies/CaptureTheFlag/RandomCaptureTheFlag.js" },
 		FloorIsLava: { label: "Floor is Lava", random: "strategies/FloorIsLava/RandomFloorIsLava.js" },
 		Sumo: { label: "Sumo", random: "strategies/Sumo/RandomSumo.js" },
-		RollerDerby: { label: "Roller Derby", random: "strategies/RollerDerby/RandomRollerDerby.js" }
+		RollerDerby: { label: "Roller Derby", random: "strategies/RollerDerby/RandomRollerDerby.js" },
+		KingOfTheHill: { label: "King of the Hill", random: "strategies/KingOfTheHill/RandomKingOfTheHill.js" }
 	};
 	var activeGame = null;
 	var failed = false;
@@ -308,6 +309,12 @@
 				awayValue = bestLap(activeGame.awayTeam);
 				if (winnerSide) { result += " A player completed the lap."; }
 				review = "Review your players' angles and contact with other players with your agent.";
+			}
+			if (gameKey === "KingOfTheHill")
+			{
+				homeValue = "crown time " + activeGame.formatTime(activeGame.homeTeam.score);
+				awayValue = "crown time " + activeGame.formatTime(activeGame.awayTeam.score);
+				review = "Review how your players reached and kept the crown with your agent.";
 			}
 			status.textContent = choice.label + " match finished.";
 			document.getElementById("summary-result").textContent = result;

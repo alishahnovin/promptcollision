@@ -65,6 +65,24 @@ contain relative vectors, not live Player objects. After elimination, counts var
 - Win: three points; timeout 90 seconds chooses leader or draw. Positions, flags
   and captures reset after non-final points.
 
+## King of the Hill
+
+- Base: `KingOfTheHillStrategy`; adapter: `KingOfTheHillPlayer`.
+- IDs: `"-1"`, `"0"`, `"1"`; field `{ width, height }` (1200 x 700, walled).
+  Angles, spawns, radius 20 and drag 1.025 match Capture the Flag.
+- State: `id, position, field, teamMates, otherTeam, crown, isKing, ownTime,
+  otherTime`. Times are seconds of crown possession.
+- Player vectors also contain `crown: { angle, distance }` from that other
+  player's perspective, plus `isKing`. The top-level `crown` is a full relative
+  vector plus `held`. A king's own crown vector has distance 0.
+- The crown (radius 20, not a physical object) starts in the center. The first
+  player touching it becomes king and it moves with them. Exact ties are random.
+- Any new bump with the king takes the crown, teammates included. The two must
+  separate before that contact can pass it again. It never returns to the center.
+- A team's time counts whenever one of its players is king, including the pause
+  between turns.
+- Win: after 90 seconds the longer total wins; equal totals draw.
+
 ## Sumo
 
 - Base: `SumoStrategy`; adapter: `SumoPlayer`.

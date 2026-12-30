@@ -48,7 +48,7 @@ launch steps that were changed, skipped, or could not be completed.
    Do not overwrite an existing checkout or assume a partial copy is complete.
 2. Ask the user to select a game if none was specified; stop until they answer.
    The options are Soccer, Soccer Chess, Soccer SML, Capture the Flag, Floor is
-   Lava, Sumo, and Roller Derby. Read the core and selected game sources and specifications.
+   Lava, Sumo, Roller Derby, and King of the Hill. Read the core and selected game sources and specifications.
 3. Implement only the user's stated strategy. Group questions about missing
    player IDs, roles, power, tolerances, thresholds, tactics, and conflict
    resolution. Never turn an ambiguous answer into an assumed number. Check

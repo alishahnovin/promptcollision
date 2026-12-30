@@ -80,6 +80,13 @@ var PromptCollisionStarter = (function() {
 					skater.textContent = "just keep skating example";
 					strategy.appendChild(skater);
 				}
+				if (game.value === "KingOfTheHill")
+				{
+					var challenger = root.createElement("option");
+					challenger.value = "justGoForTheCrown.js";
+					challenger.textContent = "just go for the crown example";
+					strategy.appendChild(challenger);
+				}
 				var custom = root.createElement("option");
 				custom.value = "custom";
 				custom.textContent = "my strategy file";

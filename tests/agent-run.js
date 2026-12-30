@@ -5,7 +5,8 @@ var randomBaselines = [
 	{ game: "CaptureTheFlag", label: "Capture the Flag", type: RandomCaptureTheFlag },
 	{ game: "FloorIsLava", label: "Floor is Lava", type: RandomFloorIsLava },
 	{ game: "Sumo", label: "Sumo", type: RandomSumo },
-	{ game: "RollerDerby", label: "Roller Derby", type: RandomRollerDerby }
+	{ game: "RollerDerby", label: "Roller Derby", type: RandomRollerDerby },
+	{ game: "KingOfTheHill", label: "King of the Hill", type: RandomKingOfTheHill }
 ];
 
 test("Evaluation retains bounded immutable logs and preserves lifecycle evidence", function() {
@@ -233,7 +234,7 @@ test("Runner recovers a missing-query launch through the game and strategy form"
 });
 
 [
-	{ name: "missing game", query: "", message: "Options: Soccer, SoccerChess, SoccerSML, CaptureTheFlag, FloorIsLava, Sumo, RollerDerby" },
+	{ name: "missing game", query: "", message: "Options: Soccer, SoccerChess, SoccerSML, CaptureTheFlag, FloorIsLava, Sumo, RollerDerby, KingOfTheHill" },
 	{ name: "unknown game", query: "?game=__proto__", message: "Choose a game" },
 	{ name: "missing strategy", query: "?game=Soccer", message: "Provide a repository-relative strategy" },
 	{ name: "invalid path", query: "?game=Soccer&strategy=../other.js", message: "Strategy path must" },

@@ -59,7 +59,7 @@ an exact stopping point from angle/power alone; use tolerances and test matches.
 
 ## Board sizes and caveats
 
-Soccer variants and CTF: world field 1200 x 700, margin 200 each side, world
+Soccer variants, CTF and King of the Hill: world field 1200 x 700, margin 200 each side, world
 canvas extent 1600 x 1100. Default canvas pixels are 800 x 550. Player spawn
 fractions are applied to the total world extent, not directly to field dimensions.
 
