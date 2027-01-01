@@ -5,7 +5,9 @@
 | Path | Responsibility |
 | --- | --- |
 | `codecollision.html`, `js/bootstrap.js` | Original launcher and ordered script loading |
-| `js/CodeCollision.js` | Game registry, strategy loading, match/tournament UI |
+| `js/CodeCollision.js` | Game registry, launch wizard, strategy loading, match/tournament UI |
+| `js/GameInfo.js` | Player-facing description, objective and rules for each game |
+| `index.html`, `js/starter.js` | Prompt launch wizard and starter prompt |
 | `js/Editor.js` | Class-body editing, test matches, full-class export |
 | `js/Generics/Game.js` | Canvas, teams, tick loop, collisions, next moves |
 | `js/Generics/GameObject.js` | Position, velocity, drag, collision, point vectors |
@@ -48,4 +50,6 @@ Read its adapter before coding. Record its exact base Strategy, IDs, field
 geometry, observation keys, movement conversion, win/lose conditions, and timing
 in GAMES.md. Test observations and outcomes before documenting them as supported.
 Use base classes rather than duplicating physics. Keep strategy code independent
-of canvas, DOM, and mutable engine internals.
+of canvas, DOM, and mutable engine internals. Add the game's entry to
+`js/GameInfo.js` (the launch tests require one per game), and keep that text in
+step with the code whenever a rule changes.

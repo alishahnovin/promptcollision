@@ -6,8 +6,9 @@ An AI-authoring variant of [Code Collision](https://github.com/alishahnovin/code
 prompt a coding agent with your team's play style, then run its strategy as ordinary
 JavaScript in the original game engine.
 
-**Start with [index.html](index.html)** to select a game, describe a strategy,
-copy a prompt for your agent, or launch a local match with an existing strategy.
+**Start with [index.html](index.html)** to pick a game, read its objective and
+rules, then create a new strategy (copy a prompt for your agent) or load an
+existing one and start a local match.
 Agents should read [AGENTS.md](AGENTS.md) and [AI/README.md](AI/README.md).
 The [AI specs](AI/README.md) cover architecture, geometry, angles, power,
 per-game observations, known limitations, and validation. A tested
@@ -94,12 +95,13 @@ Right now, the idea is anyone to host their own "events." That is:
 # How do I get started?
 1.  Grab the code / collision repo.
 2. Launch codecollision.html in the top level directory.
-3. Select one of the games from the drop-down list.
-4. Hit **Edit** to use the built-in editor to build your strategy.
-5. You can test your strategy in real-time by hitting **Run**.
-6. When you are happy with your strategy hit **Export** to save your strategy as a .JS file.
-7. You can then load your strategy and others on the game screen by clicking **Load**.
-8. Select which strategies you want to have compete and hit **Start**.
+3. Click **Next** on the welcome screen and pick a game.
+4. Read its description, objective and rules, then click **Next**.
+5. Hit **Create** to use the built-in editor to build your strategy.
+6. You can test your strategy in real-time by hitting **Run**.
+7. When you are happy with your strategy hit **Export** to save your strategy as a .JS file.
+8. You can then load your strategy and others on the strategy screen by clicking **Load**.
+9. Select which strategies you want to have compete and hit **Start**.
 
 # Running the tests
 Open `tests/index.html` directly in a browser. The standalone test page covers shared classes, current game types, and browser rendering without a build step, external packages, or network access.
@@ -124,6 +126,8 @@ non-finite strategy results with safe numbers. Passing tests does not establish 
 [![code / collision demo](https://www.codecollision.dev/video.png)](https://www.youtube.com/watch?v=89jUgw39IP8)
 
 # Release Notes
+**Unreleased** - A step-by-step launch screen replaces the game drop-down, and every game now shows its description, objective and rules.
+
 **[2021-12-19]** - After a few tournaments, I decided to add a new game: Basically 'soccer' only with different player masses. Participants can choose their team-makeup.
 
 **[2021-11-11]** - code / collision is in pre-release. There's some definite code-cleanup that can be done, but in the interest of proving the concept, I'm making this available to a limited audience to help identify any issues, and where we can hopefully run an actual event together.

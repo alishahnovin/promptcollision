@@ -1,10 +1,26 @@
 var PromptCollisionStarter = (function() {
 	"use strict";
 
+	var examples = {
+		Soccer: { file: "GuardAttackExplore.js", label: "guard / attack / explore example" },
+		RollerDerby: { file: "justKeepSkating.js", label: "just keep skating example" },
+		KingOfTheHill: { file: "justGoForTheCrown.js", label: "just go for the crown example" },
+		Crokinole: { file: "justGoForTheHole.js", label: "just go for the hole example" },
+		LaserTag: { file: "AimAtOpponents.js", label: "aim at clear opponents example" }
+	};
+
 	function initialize(root, clipboard)
 	{
-		var game = root.querySelector("#game-choice");
-		var detail = root.querySelector("#game-detail");
+		var selected = "";
+		var steps = root.querySelectorAll("[data-step]");
+		var gameList = root.querySelector("#game-list");
+		var chooseStrategy = root.querySelector("#choose-strategy");
+		var backToRules = root.querySelector("#back-to-rules");
+		var gameName = root.querySelector("#game-name");
+		var gameDescription = root.querySelector("#game-description");
+		var gameObjective = root.querySelector("#game-objective");
+		var gameRules = root.querySelector("#game-rules");
+		var strategyTitle = root.querySelector("#strategy-title");
 		var description = root.querySelector("#strategy-description");
 		var prompt = root.querySelector("#prompt");
 		var copy = root.querySelector("#copy-prompt");
@@ -15,15 +31,48 @@ var PromptCollisionStarter = (function() {
 		var filenameHint = root.querySelector("#filename-hint");
 		var runHint = root.querySelector("#run-hint");
 		var run = root.querySelector("#run-strategy");
+		var toggles = root.querySelectorAll("[aria-controls]");
+		var loadPanel = root.querySelector("#load-panel");
+
+		// Opening one strategy panel closes the other.
+		function expand(id)
+		{
+			toggles.forEach(function(toggle) {
+				var panel = root.querySelector("#" + toggle.getAttribute("aria-controls"));
+				panel.hidden = panel.id !== id;
+				toggle.setAttribute("aria-expanded", String(!panel.hidden));
+			});
+			updateRun();
+		}
+
+		function show(name)
+		{
+			steps.forEach(function(step) {
+				step.hidden = step.dataset.step !== name;
+				if (!step.hidden)
+				{
+					var heading = step.querySelector("[tabindex]");
+					if (heading) { heading.focus(); }
+				}
+			});
+		}
+
+		function element(tag, text)
+		{
+			var created = root.createElement(tag);
+			created.textContent = text;
+			return created;
+		}
 
 		function updatePrompt()
 		{
 			var text = description.value.trim();
-			var option = game.options[game.selectedIndex];
-			var ready = !!game.value && !!text;
+			var info = GameInfo[selected];
+			var ready = !!info && !!text;
 			prompt.value = ready ?
 				"Obtain the complete Prompt | Collision repository if needed: https://github.com/alishahnovin/promptcollision.git. Read AGENTS.md and AI/README.md, then inspect the core engine and selected game's specifications and source.\n\n" +
-				"Game: " + option.textContent.trim() + "\n\nMy strategy:\n" + text : "";
+				"Game: " + info.name + "\nPlayer IDs: " + info.players + "\n" + info.description + "\nObjective: " + info.objective +
+				"\nRules:\n- " + info.rules.join("\n- ") + "\n\nMy strategy:\n" + text : "";
 			copy.disabled = !ready;
 			copyStatus.textContent = "";
 		}
@@ -33,85 +82,78 @@ var PromptCollisionStarter = (function() {
 			var custom = strategy.value === "custom";
 			filenameContainer.hidden = !custom;
 			var name = custom ? filename.value.trim() : strategy.value;
-			var valid = !!game.value && /^[A-Za-z0-9_-]+\.js$/.test(name);
-			filenameHint.textContent = "Save the file directly in strategies/" + game.value + "/ using letters, numbers, hyphens, or underscores.";
-			run.hidden = !valid;
-			if (valid)
+			var valid = !!selected && /^[A-Za-z0-9_-]+\.js$/.test(name);
+			filenameHint.textContent = "Save the file directly in strategies/" + selected + "/ using letters, numbers, hyphens, or underscores.";
+			if (valid && !loadPanel.hidden)
 			{
-				run.href = "agent-run.html?game=" + encodeURIComponent(game.value) +
-					"&strategy=" + encodeURIComponent("strategies/" + game.value + "/" + name);
-				runHint.textContent = "Ready to open a local match against the random baseline.";
+				run.removeAttribute("aria-disabled");
+				run.href = "agent-run.html?game=" + encodeURIComponent(selected) +
+					"&strategy=" + encodeURIComponent("strategies/" + selected + "/" + name);
+				runHint.textContent = "Ready to start a local match against the random baseline.";
 			}
 			else
 			{
+				run.setAttribute("aria-disabled", "true");
 				run.removeAttribute("href");
-				runHint.textContent = custom && filename.value ? "Enter a valid .js filename." : "Select a game and strategy to open a match.";
+				runHint.textContent = custom && filename.value && !valid ? "Enter a valid .js filename." : "Select a strategy to start a match.";
 			}
 		}
 
-		function updateGame()
+		function addStrategy(value, label)
 		{
-			var option = game.options[game.selectedIndex];
-			detail.hidden = !game.value;
-			detail.textContent = game.value ? option.dataset.description + " Player IDs: " + option.dataset.players + "." : "";
-			strategy.replaceChildren();
-			var placeholder = root.createElement("option");
-			placeholder.value = "";
-			placeholder.textContent = game.value ? "select a strategy" : "select a game first";
-			strategy.appendChild(placeholder);
-			strategy.disabled = !game.value;
-			if (game.value)
-			{
-				var random = root.createElement("option");
-				random.value = "Random" + game.value + ".js";
-				random.textContent = "random baseline";
-				strategy.appendChild(random);
-				if (game.value === "Soccer")
-				{
-					var example = root.createElement("option");
-					example.value = "GuardAttackExplore.js";
-					example.textContent = "guard / attack / explore example";
-					strategy.appendChild(example);
-				}
-				if (game.value === "RollerDerby")
-				{
-					var skater = root.createElement("option");
-					skater.value = "justKeepSkating.js";
-					skater.textContent = "just keep skating example";
-					strategy.appendChild(skater);
-				}
-				if (game.value === "KingOfTheHill")
-				{
-					var challenger = root.createElement("option");
-					challenger.value = "justGoForTheCrown.js";
-					challenger.textContent = "just go for the crown example";
-					strategy.appendChild(challenger);
-				}
-				if (game.value === "Crokinole")
-				{
-					var shooter = root.createElement("option");
-					shooter.value = "justGoForTheHole.js";
-					shooter.textContent = "just go for the hole example";
-					strategy.appendChild(shooter);
-				}
-				if (game.value === "LaserTag")
-				{
-					var aimer = root.createElement("option");
-					aimer.value = "AimAtOpponents.js";
-					aimer.textContent = "aim at clear opponents example";
-					strategy.appendChild(aimer);
-				}
-				var custom = root.createElement("option");
-				custom.value = "custom";
-				custom.textContent = "my strategy file";
-				strategy.appendChild(custom);
-			}
-			filename.value = "";
-			updatePrompt();
-			updateRun();
+			var option = element("option", label);
+			option.value = value;
+			strategy.appendChild(option);
 		}
 
-		game.addEventListener("change", updateGame);
+		function chooseGame(key)
+		{
+			if (key !== selected)
+			{
+				selected = key;
+				var info = GameInfo[key];
+				gameName.textContent = info.name;
+				gameDescription.textContent = info.description;
+				gameObjective.textContent = info.objective;
+				gameRules.replaceChildren();
+				info.rules.forEach(function(rule) { gameRules.appendChild(element("li", rule)); });
+				strategyTitle.textContent = info.name + ": your strategy";
+				chooseStrategy.textContent = "Next: choose your " + info.name + " strategy";
+				backToRules.textContent = "Back to " + info.name + " rules";
+				run.textContent = "Start the " + info.name + " match";
+				strategy.replaceChildren();
+				addStrategy("", "select a strategy");
+				addStrategy("Random" + key + ".js", "random baseline");
+				if (examples[key]) { addStrategy(examples[key].file, examples[key].label); }
+				addStrategy("custom", "my strategy file");
+				filename.value = "";
+				updatePrompt();
+				expand("");
+				gameList.querySelectorAll("button").forEach(function(card) {
+					if (card.dataset.game === key) { card.setAttribute("aria-current", "true"); }
+					else { card.removeAttribute("aria-current"); }
+				});
+			}
+			show("rules");
+		}
+
+		Object.keys(GameInfo).forEach(function(key) {
+			var card = element("button", "");
+			card.type = "button";
+			card.className = "game-card";
+			card.dataset.game = key;
+			card.append(element("strong", GameInfo[key].name), element("span", GameInfo[key].summary));
+			card.addEventListener("click", function() { chooseGame(key); });
+			gameList.insertBefore(card, gameList.querySelector(".build-card"));
+		});
+		root.querySelectorAll("[data-go]").forEach(function(button) {
+			button.addEventListener("click", function() { show(button.dataset.go); });
+		});
+		toggles.forEach(function(toggle) {
+			toggle.addEventListener("click", function() {
+				expand(toggle.getAttribute("aria-expanded") === "true" ? "" : toggle.getAttribute("aria-controls"));
+			});
+		});
 		description.addEventListener("input", updatePrompt);
 		strategy.addEventListener("change", updateRun);
 		filename.addEventListener("input", updateRun);
@@ -132,7 +174,9 @@ var PromptCollisionStarter = (function() {
 				copyStatus.textContent = "Could not copy: " + message + ". The prompt is selected; copy it manually.";
 			}
 		});
-		updateGame();
+		updatePrompt();
+		updateRun();
+		show("splash");
 	}
 
 	return { initialize: initialize };

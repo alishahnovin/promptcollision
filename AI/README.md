@@ -3,9 +3,10 @@
 Prompt | Collision keeps Code Collision's game engine and lets you describe a
 team's behavior to a coding agent. The agent writes a local strategy file; no AI
 service is called by the game. Open [the user entry point](../index.html).
-Choose a game, describe your strategy, then copy the prepared prompt into your
-coding agent. To try a bundled or previously authored strategy instead, select
-it in the entry page's match section. A custom file must be saved directly in
+Choose a game, read its objective and rules, then open **Create a new strategy**
+to describe your plan and copy the prepared prompt into your coding agent. To try
+a bundled or previously authored strategy instead, open **Load an existing
+strategy**. A custom file must be saved directly in
 `strategies/<game ID>/` with the filename shown on the page.
 
 If you do not already have the complete repository locally, clone it with
@@ -40,6 +41,8 @@ on every call, so instance fields do not retain learning across moves.
 3. [GAMES.md](GAMES.md): the selected game's state contract and limitations.
 4. [AUTHORING.md](AUTHORING.md): translating intent, packaging, and
    [physical and live validation](AUTHORING.md#testing-intent-and-fidelity).
+   [js/GameInfo.js](../js/GameInfo.js) holds the short description, objective and
+   rules players see at launch; GAMES.md has the exact state contract.
 5. Inspect the selected game's `init.js`, Game, Player, and Strategy sources.
    Source is authoritative when adding new games or investigating discrepancies.
 
