@@ -94,6 +94,13 @@ var PromptCollisionStarter = (function() {
 					shooter.textContent = "just go for the hole example";
 					strategy.appendChild(shooter);
 				}
+				if (game.value === "LaserTag")
+				{
+					var aimer = root.createElement("option");
+					aimer.value = "AimAtOpponents.js";
+					aimer.textContent = "aim at clear opponents example";
+					strategy.appendChild(aimer);
+				}
 				var custom = root.createElement("option");
 				custom.value = "custom";
 				custom.textContent = "my strategy file";

@@ -123,6 +123,36 @@ randomBaselines.forEach(function(baseline) {
 });
 
 ["home", "away"].forEach(function(side) {
+	test("Direct-file runner starts Laser Tag with decisions from both teams as " + side, function() {
+		var path = encodeURIComponent("strategies/LaserTag/RandomLaserTag.js");
+		return runAgentFrame("?game=LaserTag&strategy=" + path + "&side=" + side, function(events) {
+			var error = events.find(function(event) { return event.type === "error"; });
+			if (error) { throw new Error(error.message); }
+			return events.some(function(event) { return event.type === "started"; }) &&
+				["home", "away"].every(function(team) {
+					return events.some(function(event) {
+						return event.type === "decision" && event.team === team &&
+							event.result.blastLaser === true && Number.isFinite(event.result.blastAngle);
+					});
+				});
+		});
+	});
+});
+
+["home", "away"].forEach(function(side) {
+	test("Direct-file runner starts Laser Tag aiming example as " + side, function() {
+		var path = encodeURIComponent("strategies/LaserTag/AimAtOpponents.js");
+		return runAgentFrame("?game=LaserTag&strategy=" + path + "&side=" + side, function(events) {
+			var error = events.find(function(event) { return event.type === "error"; });
+			if (error) { throw new Error(error.message); }
+			return events.some(function(event) { return event.type === "started"; }) &&
+				events.some(function(event) { return event.type === "decision" && event.team === side && event.strategy === "AimAtOpponents"; }) &&
+				events.some(function(event) { return event.type === "decision" && event.team !== side && event.strategy === "RandomLaserTag"; });
+		});
+	});
+});
+
+["home", "away"].forEach(function(side) {
 	test("Direct-file runner executes the example as " + side + " against the random opponent", function() {
 		var path = encodeURIComponent("strategies/Soccer/GuardAttackExplore.js");
 		return runAgentFrame("?game=Soccer&strategy=" + path + "&side=" + side, function(events) {
@@ -235,7 +265,7 @@ test("Runner recovers a missing-query launch through the game and strategy form"
 });
 
 [
-	{ name: "missing game", query: "", message: "Options: Soccer, SoccerChess, SoccerSML, CaptureTheFlag, FloorIsLava, Sumo, RollerDerby, KingOfTheHill, Crokinole" },
+	{ name: "missing game", query: "", message: "Options: Soccer, SoccerChess, SoccerSML, CaptureTheFlag, FloorIsLava, Sumo, RollerDerby, KingOfTheHill, LaserTag, Crokinole" },
 	{ name: "unknown game", query: "?game=__proto__", message: "Choose a game" },
 	{ name: "missing strategy", query: "?game=Soccer", message: "Provide a repository-relative strategy" },
 	{ name: "invalid path", query: "?game=Soccer&strategy=../other.js", message: "Strategy path must" },

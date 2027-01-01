@@ -68,6 +68,10 @@ fractions are applied to the total world extent, not directly to field dimension
 Crokinole: round board of radius 350 with a 50-wide gutter, world extent
 1100 x 1100, margin 200, default canvas 550 x 550.
 
+Laser Tag: field 900 x 600 with 100-unit margins; world extent 1100 x 800
+and default canvas 550 x 400. Players bounce off maze walls and room edges.
+The adapter exposes wall rectangles in field coordinates, mirrored in x for away.
+
 Sumo and Lava: ring radius 350, world extent 1100 x 1100 with margins 200. The
 current constructors store the ring center using canvas dimensions, while
 elimination uses world positions scaled around the canvas center. This inherited

@@ -106,6 +106,12 @@ Open `tests/index.html` directly in a browser. The standalone test page covers s
 
 `sh tools/check.sh` runs that page and the principle checks in a headless browser.
 
+Laser Tag is a three-player-per-team elimination game in a randomly generated
+connected maze. Return `blastLaser: true` and `blastAngle` alongside movement
+to fire after everyone stops. Friendly fire counts. First to two round wins
+wins the match; rounds time out after 120 seconds and tied rounds replay. See
+the [game contract](AI/GAMES.md#laser-tag) for strategy observations.
+
 The Prompt | Collision suites also cover the example's role fidelity, mirrored
 scenarios, immutable observations, valid movement outputs, the real game/strategy
 registry, and asynchronous loading of an agent-generated file. The result summary

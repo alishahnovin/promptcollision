@@ -4,9 +4,43 @@ All games spawn three players per team except Crokinole, which has five. IDs ori
 keys and are **strings**. Use `String(id)` or string comparisons, not strict
 comparisons to numeric IDs. Array order does not define roles.
 
-All execute results are `{ angle, power }` with the contract in GEOMETRY.md.
+All execute results include `{ angle, power }` with the contract in GEOMETRY.md.
 All teammate/opponent arrays exclude the executing player from its own team and
 contain relative vectors, not live Player objects. After elimination, counts vary.
+
+## Laser Tag
+
+- Base: `LaserTagStrategy`; adapter: `js/LaserTag/LaserTagPlayer.js`.
+- IDs `"1"`, `"2"`, `"3"`; field `{ width, height, playerRadius }` (900 x
+  600, radius 12). State: `id, position, field, walls, teamMates, otherTeam,
+  ownScore, otherScore`. Player vectors include `id, angle, distance, x, y`.
+- `walls` are rectangles `{ x, y, width, height }` in field-relative coordinates.
+  Away observations mirror x, including wall rectangles; y stays unchanged.
+  Angles follow the normal team-relative convention. Outer field edges are walls.
+  Every player receives the complete interior wall list on every decision, as
+  detached copies. Use `position`, `field.width/height` and `field.playerRadius`
+  with these rectangles to plan clearance around obstacles and room boundaries.
+- Players bounce off maze walls and room edges, reflecting the blocked velocity
+  component while drag (velocity divided by 1.06 each tick) slows them down.
+- Movement arrows stay visible for 800 ms after each decision before players move.
+- Return optional `blastLaser: true` and finite `blastAngle` to fire once after
+  all movement from that decision stops. After an 800 ms pause, simultaneous
+  yellow beams appear for 800 ms. Hit players are removed and their translucent
+  outlines remain until the round ends; beams disappear for another 800 ms
+  before the next decision. Angles use the same convention as movement. The
+  first wall or player stops each beam, including teammates. Invalid laser
+  commands are errors.
+- Each team has three players. Eliminate the opposing team to win a round. After
+  120 seconds the team with more survivors wins; equal survivors or simultaneous
+  elimination replay the round. A timeout during a turn is resolved after its
+  shot animation. First to two round wins takes the match. The
+  randomly generated 8-by-4 connected maze has sixteen interior walls and five
+  independent loops. Each new round or tied replay generates a fresh maze and
+  resets all players; the map stays fixed between turns within a round.
+- Bundled `AimAtOpponents` shoots at the nearest opponent with a clear line past
+  walls and teammates, staying still while aiming. With no clear shot it moves
+  randomly without firing. It uses current positions, not prediction of where
+  opponents will finish moving, and is not a full maze-navigation strategy.
 
 ## Soccer
 

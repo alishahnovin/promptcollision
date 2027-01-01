@@ -30,6 +30,7 @@
 		Sumo: { label: "Sumo", random: "strategies/Sumo/RandomSumo.js" },
 		RollerDerby: { label: "Roller Derby", random: "strategies/RollerDerby/RandomRollerDerby.js" },
 		KingOfTheHill: { label: "King of the Hill", random: "strategies/KingOfTheHill/RandomKingOfTheHill.js" },
+		LaserTag: { label: "Laser Tag", random: "strategies/LaserTag/RandomLaserTag.js" },
 		Crokinole: { label: "Crokinole", random: "strategies/Crokinole/RandomCrokinole.js" }
 	};
 	var activeGame = null;
@@ -227,9 +228,18 @@
 					{
 						throw new Error(Type.name + " returned invalid angle or power for player " + state.id);
 					}
+					if (typeof LaserTagGame !== "undefined" && activeGame instanceof LaserTagGame &&
+						((result.blastLaser !== undefined && typeof result.blastLaser !== "boolean") ||
+						(result.blastLaser === true && !Number.isFinite(result.blastAngle))))
+					{
+						throw new Error(Type.name + " returned an invalid laser command for player " + state.id);
+					}
+					var decision = { angle: result.angle, power: result.power };
+					if (result.blastLaser !== undefined) { decision.blastLaser = result.blastLaser; }
+					if (result.blastAngle !== undefined) { decision.blastAngle = result.blastAngle; }
 					emit("decision", {
 						team: team, strategy: Type.name, state: state,
-						result: { angle: result.angle, power: result.power }
+						result: decision
 					});
 					decisions[team]++;
 					return result;
@@ -281,7 +291,7 @@
 			stop();
 			var winner = activeGame.winner;
 			var winnerSide = winner === home ? "home" : winner === away ? "away" : null;
-			var scored = gameKey === "Soccer" || gameKey === "SoccerChess" || gameKey === "SoccerSML" || gameKey === "CaptureTheFlag";
+			var scored = gameKey === "Soccer" || gameKey === "SoccerChess" || gameKey === "SoccerSML" || gameKey === "CaptureTheFlag" || gameKey === "LaserTag";
 			var homeValue = scored ? "score " + activeGame.homeTeam.score : activeGame.homeTeam.players.length + " players remaining";
 			var awayValue = scored ? "score " + activeGame.awayTeam.score : activeGame.awayTeam.players.length + " players remaining";
 			var result = winnerSide ? (winnerSide === side ? "Your strategy won." : "The random opponent won.") : "The match ended in a draw.";
