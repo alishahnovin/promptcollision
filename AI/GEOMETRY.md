@@ -17,9 +17,11 @@ relative to the observing player's orientation. Do not mirror it a second time.
 
 ## Angle contract (degrees)
 
-Roller Derby is the exception: its angles follow the curve of the track and are
-not mirrored. See [its contract](GAMES.md#roller-derby). The rest of this section
-applies to the other games.
+Roller Derby and Crokinole are the exceptions and are not mirrored: Roller Derby
+angles follow the curve of the track ([contract](GAMES.md#roller-derby)), and
+Crokinole angles are measured from the hole
+([contract](GAMES.md#crokinole)). The rest of this section applies to the other
+games.
 
 | Angle | Relative direction |
 | --- | --- |
@@ -62,6 +64,9 @@ an exact stopping point from angle/power alone; use tolerances and test matches.
 Soccer variants, CTF and King of the Hill: world field 1200 x 700, margin 200 each side, world
 canvas extent 1600 x 1100. Default canvas pixels are 800 x 550. Player spawn
 fractions are applied to the total world extent, not directly to field dimensions.
+
+Crokinole: round board of radius 350 with a 50-wide gutter, world extent
+1100 x 1100, margin 200, default canvas 550 x 550.
 
 Sumo and Lava: ring radius 350, world extent 1100 x 1100 with margins 200. The
 current constructors store the ring center using canvas dimensions, while

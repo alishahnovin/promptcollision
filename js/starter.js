@@ -87,6 +87,13 @@ var PromptCollisionStarter = (function() {
 					challenger.textContent = "just go for the crown example";
 					strategy.appendChild(challenger);
 				}
+				if (game.value === "Crokinole")
+				{
+					var shooter = root.createElement("option");
+					shooter.value = "justGoForTheHole.js";
+					shooter.textContent = "just go for the hole example";
+					strategy.appendChild(shooter);
+				}
 				var custom = root.createElement("option");
 				custom.value = "custom";
 				custom.textContent = "my strategy file";

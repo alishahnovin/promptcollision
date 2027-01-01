@@ -1,6 +1,6 @@
 # Current game contracts
 
-All games currently spawn three players per team. IDs originate from object
+All games spawn three players per team except Crokinole, which has five. IDs originate from object
 keys and are **strings**. Use `String(id)` or string comparisons, not strict
 comparisons to numeric IDs. Array order does not define roles.
 
@@ -82,6 +82,31 @@ contain relative vectors, not live Player objects. After elimination, counts var
 - A team's time counts whenever one of its players is king, including the pause
   between turns.
 - Win: after 90 seconds the longer total wins; equal totals draw.
+
+## Crokinole
+
+- Base: `CrokinoleStrategy`; adapter: `CrokinolePlayer`.
+- Five pieces per team, IDs `"1"` to `"5"`; field
+  `{ radius, holeRadius, pieceRadius, pegRadius }` (350, 28, 20, 8).
+- State: `id, position, field, hole, pegs, teamMates, otherTeam, ownScore,
+  otherScore`. Scores count sunk pieces. Removed pieces leave the lists.
+- Angle 0 aims at the hole from the executing piece, 90 is left, -90 right,
+  180 away. Angles are not mirrored.
+- `hole` and `pegs` are full relative vectors. Player vectors add `id` and
+  `holeDistance`, with angle measured from the executing piece.
+- `position` and vector `x/y` are measured from the top-left of the board's
+  bounding box (hole at 350, 350), turned 180 degrees for away. Both teams see
+  the same opening, and peg list order turns with the board.
+- All pieces shoot together each turn. Drag 1.065; travel is about 1.6 times
+  power before any collision, so power 100 covers half the distance from the
+  opening edge to the hole.
+- Pieces start alternating around the edge, touching the gutter (330 from the
+  hole). The 8 pegs never move and sit 115 from the hole.
+- A piece sinks, scoring for its own team, when its center is inside the hole at
+  speed 3 or less; faster pieces skip over. A piece whose center passes radius
+  350 falls into the gutter. Either way it leaves the board.
+- The match ends when a team can no longer catch up, no pieces remain, or after
+  90 seconds. Most sunk wins; equal counts draw.
 
 ## Sumo
 

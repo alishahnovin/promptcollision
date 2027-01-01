@@ -29,7 +29,8 @@
 		FloorIsLava: { label: "Floor is Lava", random: "strategies/FloorIsLava/RandomFloorIsLava.js" },
 		Sumo: { label: "Sumo", random: "strategies/Sumo/RandomSumo.js" },
 		RollerDerby: { label: "Roller Derby", random: "strategies/RollerDerby/RandomRollerDerby.js" },
-		KingOfTheHill: { label: "King of the Hill", random: "strategies/KingOfTheHill/RandomKingOfTheHill.js" }
+		KingOfTheHill: { label: "King of the Hill", random: "strategies/KingOfTheHill/RandomKingOfTheHill.js" },
+		Crokinole: { label: "Crokinole", random: "strategies/Crokinole/RandomCrokinole.js" }
 	};
 	var activeGame = null;
 	var failed = false;
@@ -309,6 +310,13 @@
 				awayValue = bestLap(activeGame.awayTeam);
 				if (winnerSide) { result += " A player completed the lap."; }
 				review = "Review your players' angles and contact with other players with your agent.";
+			}
+			if (gameKey === "Crokinole")
+			{
+				var pieces = function(team) { return "sunk " + team.score + ", " + team.players.length + " left on the board"; };
+				homeValue = pieces(activeGame.homeTeam);
+				awayValue = pieces(activeGame.awayTeam);
+				review = "Review your shots that missed the hole or lost pieces to the gutter with your agent.";
 			}
 			if (gameKey === "KingOfTheHill")
 			{

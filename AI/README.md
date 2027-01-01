@@ -72,7 +72,7 @@ the full suite plus the [project principle checks](../GUARDRAILS.md).
 
 ## Boundaries
 
-The current games have three players per team. A prompt requesting a different
+The current games have three players per team (five in Crokinole). A prompt requesting a different
 count requires a separately agreed engine/game change, not merely a strategy.
 Strategies return movement, not teleportation, possession, kicks, or commands to
 other players. All loaded JavaScript executes with the page's privileges: only
