@@ -6,7 +6,8 @@ var PromptCollisionStarter = (function() {
 		RollerDerby: { file: "justKeepSkating.js", label: "just keep skating example" },
 		KingOfTheHill: { file: "justGoForTheCrown.js", label: "just go for the crown example" },
 		Crokinole: { file: "justGoForTheHole.js", label: "just go for the hole example" },
-		LaserTag: { file: "AimAtOpponents.js", label: "aim at clear opponents example" }
+		LaserTag: { file: "AimAtOpponents.js", label: "aim at clear opponents example" },
+		Volleyball: { file: "justBumpItOver.js", label: "just bump it over example" }
 	};
 
 	function initialize(root, clipboard)

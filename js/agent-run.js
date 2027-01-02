@@ -31,12 +31,14 @@
 		RollerDerby: { label: "Roller Derby", random: "strategies/RollerDerby/RandomRollerDerby.js" },
 		KingOfTheHill: { label: "King of the Hill", random: "strategies/KingOfTheHill/RandomKingOfTheHill.js" },
 		LaserTag: { label: "Laser Tag", random: "strategies/LaserTag/RandomLaserTag.js" },
-		Crokinole: { label: "Crokinole", random: "strategies/Crokinole/RandomCrokinole.js" }
+		Crokinole: { label: "Crokinole", random: "strategies/Crokinole/RandomCrokinole.js" },
+		Volleyball: { label: "Volleyball", random: "strategies/Volleyball/RandomVolleyball.js" }
 	};
 	var activeGame = null;
 	var failed = false;
 	var finished = false;
 	var decisions = { home: 0, away: 0 };
+	var lastDecisions = {};
 	var initialParams = new URLSearchParams(location.search);
 	var evaluation = PromptCollisionEvaluation.create({
 		game: initialParams.get("game"),
@@ -237,6 +239,14 @@
 					var decision = { angle: result.angle, power: result.power };
 					if (result.blastLaser !== undefined) { decision.blastLaser = result.blastLaser; }
 					if (result.blastAngle !== undefined) { decision.blastAngle = result.blastAngle; }
+					// Volleyball asks a waiting player every tick, so log only changes.
+					if (typeof VolleyballGame !== "undefined" && activeGame instanceof VolleyballGame)
+					{
+						var player = team + " " + state.id;
+						var choiceKey = result.angle + " " + result.power;
+						if (lastDecisions[player] === choiceKey) { return result; }
+						lastDecisions[player] = choiceKey;
+					}
 					emit("decision", {
 						team: team, strategy: Type.name, state: state,
 						result: decision
@@ -291,7 +301,7 @@
 			stop();
 			var winner = activeGame.winner;
 			var winnerSide = winner === home ? "home" : winner === away ? "away" : null;
-			var scored = gameKey === "Soccer" || gameKey === "SoccerChess" || gameKey === "SoccerSML" || gameKey === "CaptureTheFlag" || gameKey === "LaserTag";
+			var scored = gameKey === "Soccer" || gameKey === "SoccerChess" || gameKey === "SoccerSML" || gameKey === "CaptureTheFlag" || gameKey === "LaserTag" || gameKey === "Volleyball";
 			var homeValue = scored ? "score " + activeGame.homeTeam.score : activeGame.homeTeam.players.length + " players remaining";
 			var awayValue = scored ? "score " + activeGame.awayTeam.score : activeGame.awayTeam.players.length + " players remaining";
 			var result = winnerSide ? (winnerSide === side ? "Your strategy won." : "The random opponent won.") : "The match ended in a draw.";

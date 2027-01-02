@@ -8,6 +8,50 @@ All execute results include `{ angle, power }` with the contract in GEOMETRY.md.
 All teammate/opponent arrays exclude the executing player from its own team and
 contain relative vectors, not live Player objects. After elimination, counts vary.
 
+## Volleyball
+
+- Base: `VolleyballStrategy`; adapter: `js/Volleyball/VolleyballPlayer.js`.
+- IDs `"1"` (nearest own back wall) to `"3"` (nearest the net) at the start of
+  each serve. Field `{ width, height, netX, netHeight, gravity, playerRadius,
+  ballRadius, maxJumpSpeed }` (1000, 600, 500, 450, 0.12, 20, 22, 9).
+- State: `id, position, field, ball, teamMates, otherTeam, ownScore, otherScore,
+  ownRounds, otherRounds, isServing`. Scores are points in the current round.
+- Coordinates are team-relative and side-on: x from your own back wall (net at
+  500), y **up** from the floor. `ball` adds `vx, vy` (positive toward the
+  opponent and upward). Vectors add `angle` and `distance` from the executing
+  player.
+- Angle 0 is toward the net, 90 straight up, 180 toward your back wall. Negative
+  angles are flattened to 0 (down to -90) or 180 (below -90).
+- Jump speed is `power / 100 * 9` per tick; each tick a player moves by its
+  velocity, then gravity reduces the upward speed by 0.12. A jump whose upward
+  speed is under 1 slides along the floor instead (velocity divided by 1.05).
+  Players land and stop; they bounce off their back wall and the net, cannot
+  clear it, and pass through each other.
+- Real time, with no turns or pauses. `execute` is called for a player on every
+  tick (about 10 ms) that it is on the floor, and its jump starts at once.
+  Airborne (or still sliding) players are not called and cannot steer. Return
+  power 0 to wait. Keep `execute` cheap.
+- After a point the ball rests for a second while airborne players land; no
+  strategies are called until the next serve.
+- The runner logs and counts a Volleyball decision only when a player's angle or
+  power changes.
+- A new contact sends the ball along the player's chosen angle at speed
+  `6 + 6 * power / 100`, replacing its velocity. This applies to standing players
+  too. The ball must separate before the same player can hit it again. There is
+  no touch limit.
+- The ball moves under the same gravity and bounces off walls, ceiling and the
+  net (top at y 450). It scores when it lands, for the team on the other side.
+  A rally of 6000 ticks goes against the side holding the ball.
+- Each serve resets the players and drops the ball from y 450, at x one third of
+  the court from the server's back wall. Away serves five, then home five. After
+  ten serves the higher score takes the round; at 5-5 away serves one more.
+  First to two rounds wins.
+- The `RandomVolleyball` baseline stands still for the other side's ball.
+  Otherwise it hops back to get behind the ball, or jumps up and forward, with
+  random angle and power in those ranges. It does not predict the ball's path.
+- Bundled `justBumpItOver` jumps to meet the ball from behind when a single jump
+  can reach it, and otherwise stands still.
+
 ## Laser Tag
 
 - Base: `LaserTagStrategy`; adapter: `js/LaserTag/LaserTagPlayer.js`.

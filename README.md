@@ -114,6 +114,10 @@ to fire after everyone stops. Friendly fire counts. First to two round wins
 wins the match; rounds time out after 120 seconds and tied rounds replay. See
 the [game contract](AI/GAMES.md#laser-tag) for strategy observations.
 
+Volleyball is a three-a-side game with gravity and a net. Angles are side-on:
+0 toward the net, 90 straight up, 180 back. See the
+[game contract](AI/GAMES.md#volleyball).
+
 The Prompt | Collision suites also cover the example's role fidelity, mirrored
 scenarios, immutable observations, valid movement outputs, the real game/strategy
 registry, and asynchronous loading of an agent-generated file. The result summary

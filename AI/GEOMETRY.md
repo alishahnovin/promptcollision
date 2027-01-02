@@ -17,11 +17,12 @@ relative to the observing player's orientation. Do not mirror it a second time.
 
 ## Angle contract (degrees)
 
-Roller Derby and Crokinole are the exceptions and are not mirrored: Roller Derby
-angles follow the curve of the track ([contract](GAMES.md#roller-derby)), and
+Roller Derby, Crokinole and Volleyball are the exceptions: Roller Derby
+angles follow the curve of the track ([contract](GAMES.md#roller-derby)),
 Crokinole angles are measured from the hole
-([contract](GAMES.md#crokinole)). The rest of this section applies to the other
-games.
+([contract](GAMES.md#crokinole)), and Volleyball angles are seen side-on with
+gravity ([contract](GAMES.md#volleyball)). The rest of this section applies to
+the other games.
 
 | Angle | Relative direction |
 | --- | --- |
@@ -67,6 +68,10 @@ fractions are applied to the total world extent, not directly to field dimension
 
 Crokinole: round board of radius 350 with a 50-wide gutter, world extent
 1100 x 1100, margin 200, default canvas 550 x 550.
+
+Volleyball: court 1000 x 600 with 100-unit margins; world extent 1200 x 800 and
+default canvas 600 x 400. Observations use y up from the floor, unlike the
+screen.
 
 Laser Tag: field 900 x 600 with 100-unit margins; world extent 1100 x 800
 and default canvas 550 x 400. Players bounce off maze walls and room edges.
